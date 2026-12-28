@@ -1,7 +1,7 @@
 window.CONFIG = {
   // من Firebase: Project settings > Your apps > Web
   vapid: "",
-  firebase: { apiKey: "", authDomain: "", projectId: "", appId: "" },
+      firebase: { apiKey: "AIzaSyBfJvXUYL2KGa7yEnMQXhjaBqESduXJciw", authDomain: "edmc-landing-page.firebaseapp.com", projectId: "edmc-landing-page", appId: "1:965169091876:web:17cdc64d45bad0a8828fb1" },
   links: {
     facebook: "https://www.facebook.com/share/14zcY6Fh2ga/",
     instagram: "https://www.instagram.com/edmc_official?jplx=NWZrc3h6dHFqMmFn",
