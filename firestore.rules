@@ -1,22 +1,33 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    function admin() {
-      return request.auth != null
-        && exists(/databases/$(db)/documents/users/$(request.auth.uid))
-        && get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role == 'admin';
-    }
+    function me() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function admin() { return request.auth != null && me().role == 'admin'; }
+    function leader() { return request.auth != null && me().role == 'leader'; }
+    function can(s) { return admin() || (leader() && s.matches('m[0-9]') && s[1:2] in me().meetings); }
     match /users/{uid} {
-      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
-      allow write: if admin();
-    }
-    match /config/schedule {
-      allow read: if true;
-      allow write: if admin();
+      allow read: if request.auth != null && (request.auth.uid == uid || admin());
+      allow create: if admin() || (request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','email','role','meetings'])
+        && request.resource.data.role == 'pending' && request.resource.data.meetings.size() == 0);
+      allow update, delete: if admin();
     }
     match /meetings/{id} {
       allow read: if true;
-      allow write: if admin();
+      allow write: if admin() || (leader() && id in me().meetings);
+    }
+    match /texts/{scope} {
+      allow read: if true;
+      allow write: if can(scope);
+    }
+    match /media/{id} {
+      allow read: if true;
+      allow create, update: if can(request.resource.data.scope) && (admin() || id == request.resource.data.scope);
+    }
+    match /config/schedule {
+      allow read: if true;
+      allow create: if admin() || (leader() && request.resource.data.keys().hasOnly(me().meetings));
+      allow update: if admin() || (leader() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(me().meetings));
     }
   }
 }

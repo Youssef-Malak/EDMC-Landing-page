@@ -1,66 +1,123 @@
-const C = CONFIG.firebase, ROLES = { admin: 'أدمن', leader: 'مسؤول اجتماع', member: 'خادم' };
+const C = CONFIG.firebase, ROLES = { admin: 'أدمن', leader: 'مسؤول اجتماع', member: 'مستخدم عادي', pending: 'مستني الموافقة', rejected: 'مرفوض' };
 const q = s => document.querySelector(s);
 let api, me, uid;
 
 window.onView = () => {
+  paint();
   const box = q('#acc'); if (!box) return;
   if (!C.apiKey) { box.innerHTML = '<h2>الحسابات</h2><p>لسه Firebase ما اتربطش. حط البيانات في config.js</p>'; return; }
   if (!api) { box.innerHTML = '<p>جاري التحميل…</p>'; return; }
-  const { A, F, auth, db, app2 } = api;
+  const { A, F, auth, db } = api;
   if (!uid) {
-    box.innerHTML = '<h2>دخول الحساب</h2><form id="in"><input name="e" type="email" placeholder="الإيميل" required><input name="p" type="password" placeholder="كلمة السر" required><button class="go">دخول</button><p id="msg"></p></form>';
-    q('#in').onsubmit = e => { e.preventDefault(); const f = e.target;
-      A.signInWithEmailAndPassword(auth, f.e.value, f.p.value).catch(() => q('#msg').textContent = 'الإيميل أو كلمة السر غلط'); };
+    box.innerHTML = '<h2>دخول الحساب</h2><form id="in"><input name="n" placeholder="الاسم (للحساب الجديد)" hidden><input name="e" type="email" placeholder="الإيميل" required><input name="p" type="password" minlength="6" placeholder="كلمة السر" required><button class="go">دخول</button><p id="msg"></p></form><button class="go" id="sw">معنديش حساب، سجّلني</button>';
+    let isNew = false; const f = q('#in');
+    q('#sw').onclick = () => { isNew = !isNew; f.n.hidden = !isNew; f.n.required = isNew; f.querySelector('button').textContent = isNew ? 'ابعت الطلب' : 'دخول'; q('#sw').textContent = isNew ? 'عندي حساب' : 'معنديش حساب، سجّلني'; };
+    f.onsubmit = async e => { e.preventDefault(); try {
+      if (!isNew) return await A.signInWithEmailAndPassword(auth, f.e.value, f.p.value);
+      window.NEWNAME = f.n.value.trim();
+      await A.createUserWithEmailAndPassword(auth, f.e.value, f.p.value);
+    } catch (err) { q('#msg').textContent = err.code === 'auth/email-already-in-use' ? 'الإيميل ده متسجل قبل كده' : isNew ? 'التسجيل ما تمش: ' + err.code : 'الإيميل أو كلمة السر غلط'; } };
     return;
   }
-  box.innerHTML = `<h2>${me ? esc(me.name) : 'مفيش صلاحية لسه'}</h2><p>${me ? ROLES[me.role] : 'UID: ' + uid}</p><button class="go" id="out">خروج</button><div id="admin"></div>`;
+  if (!me) {
+    box.innerHTML = '<h2>طلب حساب</h2><form id="req"><input name="n" placeholder="الاسم" required><button class="go">ابعت الطلب</button></form><button class="go" id="out">خروج</button>';
+    q('#out').onclick = () => A.signOut(auth);
+    q('#req').onsubmit = e => { e.preventDefault(); request(e.target.n.value.trim()); };
+    return;
+  }
+  box.innerHTML = `<h2>${esc(me.name)}</h2><p>${ROLES[me.role]}${me.role === 'leader' ? ': ' + (me.meetings || []).map(i => M[i][0]).join('، ') : ''}</p><button class="go" id="out">خروج</button><div id="admin"></div>`;
   q('#out').onclick = () => A.signOut(auth);
   if (me?.role !== 'admin') return;
   const opts = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
   const meets = Object.fromEntries(M.map((m, i) => [i, m[0]]));
-  q('#admin').innerHTML = `<h2>محتوى الاجتماعات</h2><form id="content"><select name="m">${opts(meets)}</select><input name="topic" placeholder="الموضوع الحالي (اختياري)"><textarea name="news" rows="3" placeholder="الأخبار (اختياري)"></textarea><button class="go">حفظ</button></form>
-  <h2>حساب جديد</h2><form id="add"><input name="n" placeholder="الاسم" required><input name="e" type="email" placeholder="الإيميل" required><input name="p" type="password" minlength="6" placeholder="كلمة السر" required><select name="r">${opts(ROLES, 'member')}</select><select name="m">${opts(meets)}</select><button class="go">إضافة</button></form><p id="msg"></p><h2>الحسابات</h2><div id="list"></div>`;
-  const say = t => q('#msg').textContent = t;
-  const form = q('#content');
-  const fill = () => { const c = (window.CONTENT || {})[form.m.value] || {}; form.topic.value = c.topic || ''; form.news.value = c.news || ''; };
-  form.m.onchange = fill; fill();
-  form.onsubmit = e => { e.preventDefault();
-    F.setDoc(F.doc(db, 'meetings', form.m.value), { topic: form.topic.value.trim(), news: form.news.value.trim() })
-      .then(() => alert('اتحفظ'), () => alert('ما اتحفظش، راجع الصلاحيات')); };
+  q('#admin').innerHTML = '<h2>الطلبات والحسابات</h2><div id="list"></div>';
   const list = async () => {
     const snap = await F.getDocs(F.collection(db, 'users'));
-    q('#list').innerHTML = snap.docs.map(d => { const u = d.data(), self = d.id === uid ? 'disabled' : '';
-      return `<div class="card"><b>${esc(u.name)}</b><br><small>${esc(u.email)}</small><select data-role="${d.id}" ${self}>${opts(ROLES, u.role)}</select><button class="go" data-del="${d.id}" ${self}>شيل الصلاحية</button></div>`; }).join('');
-    q('#list').onchange = e => F.updateDoc(F.doc(db, 'users', e.target.dataset.role), { role: e.target.value }).catch(() => say('ما اتغيرش'));
-    q('#list').onclick = e => { const id = e.target.dataset.del;
-      if (id && confirm('متأكد؟')) F.deleteDoc(F.doc(db, 'users', id)).then(list); };
+    const docs = snap.docs.sort((a, b) => (b.data().role === 'pending') - (a.data().role === 'pending'));
+    q('#list').innerHTML = docs.map(d => { const u = d.data(); if (d.id === uid) return '';
+      return `<form class="row" style="display:block" data-id="${d.id}"><b>${esc(u.name)}</b> <small>${esc(u.email)} · ${ROLES[u.role]}</small><select name="r">${opts(ROLES, u.role === 'pending' ? 'member' : u.role)}</select><div class="checks">${M.map((m, i) => `<label><input type="checkbox" value="${i}" ${(u.meetings || []).includes(String(i)) ? 'checked' : ''}>${m[0]}</label>`).join('')}</div><button class="go">${u.role === 'pending' ? 'موافقة' : 'حفظ'}</button></form>`; }).join('') || '<p>مفيش طلبات.</p>';
   };
-  q('#add').onsubmit = async e => { e.preventDefault(); const f = e.target;
-    try {
-      const r = await A.createUserWithEmailAndPassword(app2, f.e.value, f.p.value);
-      await F.setDoc(F.doc(db, 'users', r.user.uid), { name: f.n.value, email: f.e.value, role: f.r.value, meeting: Number(f.m.value) });
-      await A.signOut(app2); f.reset(); say('اتضاف'); list();
-    } catch (err) { say('ما اتضافش: ' + err.code); } };
+  q('#list').onsubmit = e => { e.preventDefault(); const f = e.target;
+    F.updateDoc(F.doc(db, 'users', f.dataset.id), { role: f.r.value, meetings: [...f.querySelectorAll('input:checked')].map(c => c.value) }).then(list, () => alert('ما اتحفظش')); };
   list();
   scheduleAdmin(F, db);
 };
+
+const request = async name => { const { F, db, auth } = api;
+  const data = { name, email: auth.currentUser.email, role: 'pending', meetings: [] };
+  await F.setDoc(F.doc(db, 'users', uid), data).then(() => { me = data; onView(); }, () => alert('الطلب ما اتبعتش')); };
+
+// ---- التعديل من جوه الموقع ----
+const TEXTS = {}, P0 = { ...CONFIG.photos };
+const can = s => me?.role === 'admin' || (me?.role === 'leader' && s[0] === 'm' && me.meetings?.includes(s.slice(1)));
+const hash = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+window.isOff = (i, d) => { const t = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Cairo' }));
+  t.setDate(t.getDate() + (d - t.getDay() + 7) % 7);
+  const day = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  return !!OV[i]?.skip?.includes(day); };
+function pen(parent, cls, label, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pen ' + cls; b.textContent = '✎'; b.title = label; b.setAttribute('aria-label', label);
+  b.onclick = e => { e.preventDefault(); e.stopPropagation(); fn(); }; parent.append(b); }
+function ask2(html, save) { const d = document.createElement('dialog');
+  d.innerHTML = `<form>${html}<button class="go">حفظ</button><button type="button" class="go">إلغاء</button></form>`; document.body.append(d);
+  const f = d.firstChild; f.lastChild.onclick = () => d.close(); d.onclose = () => d.remove();
+  f.onsubmit = async e => { e.preventDefault(); try { await save(f); d.close(); } catch (err) { alert('ما اتحفظش: ' + (err.code || err.message)); } };
+  d.showModal(); return f; }
+async function shrink(file) { const img = await createImageBitmap(file); let w = 1400, out;
+  do { const k = Math.min(1, w / img.width), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', .75); w *= .8; } while (out.length > 700000);
+  return out; }
+function photo(tag) { const i = M.findIndex(m => tag === 'صورة غلاف ' + m[0] || tag === 'صورة ' + m[0]);
+  return i < 0 ? { id: 'p' + hash(tag), scope: 'site' } : { id: 'm' + i, scope: 'm' + i }; }
+function editMeeting(i) { const { F, db } = api, c = window.CONTENT?.[i] || {}, days = SCHEDULE.info(i, OV).days, off = days.some(d => isOff(i, d));
+  const f = ask2(`<h2>${M[i][0]}</h2><input name="topic" placeholder="موضوع الفترة دي"><textarea name="news" rows="3" placeholder="أخبار"></textarea><textarea name="event" rows="3" placeholder="حدث خاص"></textarea><label><input type="checkbox" name="off" style="width:auto"> الاجتماع ملغي الأسبوع ده</label>`, async f => {
+    await F.setDoc(F.doc(db, 'meetings', String(i)), { topic: f.topic.value.trim(), news: f.news.value.trim(), event: f.event.value.trim() });
+    if (f.off.checked === off) return;
+    const t = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Cairo' })), skip = [];
+    for (let k = 0; k < 7; k++, t.setDate(t.getDate() + 1)) if (days.includes(t.getDay())) skip.push([t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-'));
+    await F.setDoc(F.doc(db, 'config', 'schedule'), { [i]: { day: OV[i]?.day || '', time: OV[i]?.time || '', skip: f.off.checked ? skip.join(',') : '' } }, { merge: true });
+  });
+  f.topic.value = c.topic || ''; f.news.value = c.news || ''; f.event.value = c.event || ''; f.off.checked = off; }
+function paint() {
+  const route = location.hash.slice(1) || 'home', wrap = q('#wrap'), mi = /^m\d$/.test(route) ? +route[1] : null, scope = mi === null ? 'site' : route;
+  if (route === 'account' || route === 'reminders') return;
+  wrap.querySelectorAll('.pen, .meet-off').forEach(x => x.remove());
+  wrap.querySelectorAll('h1,h2,h3,p,small,span,b,li').forEach(el => {
+    if (el.closest('.cd,.week,.row,.lead,.strip,footer,.tag,.off') || ![...el.childNodes].every(n => n.nodeType === 3 || n.nodeName === 'BR')) return;
+    el.dataset.o ??= el.textContent; if (!el.dataset.o.trim()) return;
+    const key = hash(route + '|' + el.dataset.o), val = TEXTS[scope]?.[key];
+    el.textContent = val ?? el.dataset.o;
+    if (can(scope)) pen(el, 'txt', 'تعديل الكتابة', () => { const f = ask2('<textarea name="t" rows="5"></textarea><small>سيبها فاضية علشان ترجع للأصل</small>',
+      f => api.F.setDoc(api.F.doc(api.db, 'texts', scope), { [key]: f.t.value.trim() || api.F.deleteField() }, { merge: true })); f.t.value = val ?? el.dataset.o; });
+  });
+  wrap.querySelectorAll('[data-ph]').forEach(el => { const tag = el.dataset.ph, p = photo(tag);
+    if (can(p.scope)) pen(el, 'img', 'تغيير الصورة', () => ask2('<input name="f" type="file" accept="image/*" required>',
+      async f => api.F.setDoc(api.F.doc(api.db, 'media', p.id), { scope: p.scope, tag, data: await shrink(f.f.files[0]) })));
+  });
+  if (mi === null) return;
+  const sec = wrap.querySelector('section:not(.leads)');
+  if (SCHEDULE.info(mi, OV).days.some(d => isOff(mi, d))) sec.insertAdjacentHTML('afterbegin', '<p class="meet-off"><b class="off">الاجتماع ملغي الأسبوع ده</b></p>');
+  if (can(route)) { const h = document.createElement('p'); h.className = 'meet-off'; h.textContent = 'الموضوع والأخبار والإلغاء '; pen(h, '', 'تعديل الاجتماع', () => editMeeting(mi)); sec.prepend(h); }
+}
 
 if (C.apiKey) {
   const V = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
   const [{ initializeApp }, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(V + n + '.js')));
   const app = initializeApp(C), auth = A.getAuth(app), db = F.getFirestore(app);
-  const app2 = A.initializeAuth(initializeApp(C, 'second'), { persistence: A.inMemoryPersistence });
-  api = { A, F, auth, db, app2 };
+  api = { A, F, auth, db };
   F.onSnapshot(F.collection(db, 'meetings'), s => {
     window.CONTENT = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
     if (/^#m\d$/.test(location.hash)) show(true);
   });
+  F.onSnapshot(F.collection(db, 'texts'), s => { s.docs.forEach(d => TEXTS[d.id] = d.data()); show(true); });
+  F.onSnapshot(F.collection(db, 'media'), s => { s.docs.forEach(d => { const { tag, data } = d.data();
+    if (d.id[0] === 'm') { const n = M[d.id.slice(1)][0]; CONFIG.photos['صورة ' + n] = CONFIG.photos['صورة غلاف ' + n] = data; } else CONFIG.photos[tag] = data; }); show(true); });
   F.onSnapshot(F.doc(db, 'config', 'schedule'), d => applySchedule(d.data()));
   A.onAuthStateChanged(auth, async user => {
     uid = user?.uid; me = null;
     if (user) me = (await F.getDoc(F.doc(db, 'users', uid)).catch(() => null))?.data() || null;
     window.ME = me && { name: me.name, role: ROLES[me.role] };
-    drawer(); onView();
+    if (user && !me && window.NEWNAME) { const n = window.NEWNAME; window.NEWNAME = ''; await request(n); }
+    drawer(); show(true);
   });
 }
 onView();

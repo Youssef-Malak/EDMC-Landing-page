@@ -6,7 +6,7 @@
   const info = (i, ov = {}) => { const [name, days, time] = BASE[i], o = ov[i] || {}; return { name, days: o.day === undefined || o.day === '' ? days : [+o.day], time: o.time || time, skip: o.skip || '' }; };
   const occ = (i, from, ov) => { const m = info(i, ov), [h, mi] = m.time.split(':').map(Number), today = new Date(from + off(from)), out = [];
     for (let k = 0; k <= 15; k++) { const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + k, h, mi));
-      if (!m.days.includes(d.getUTCDay()) || d.toISOString().slice(0,10) === m.skip) continue;
+      if (!m.days.includes(d.getUTCDay()) || m.skip.includes(d.toISOString().slice(0,10))) continue;
       const wall = d.getTime(), at = wall - off(wall - off(wall)); if (at > from) out.push({ i, at, name: m.name }); }
     return out; };
   g.SCHEDULE = { BASE, info, occ, upcoming: (ov, from = Date.now()) => BASE.flatMap((_, i) => occ(i, from, ov)).sort((a, b) => a.at - b.at) };
