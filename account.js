@@ -28,21 +28,34 @@ window.onView = () => {
     q('#req').onsubmit = e => { e.preventDefault(); request(e.target.n.value.trim()); };
     return;
   }
-  box.innerHTML = `<h2 data-user>${esc(me.name)}</h2><p>${ROLES[me.role]}${me.role === 'leader' ? ': ' + (me.meetings || []).map(i => M[i][0]).join('، ') : ''}</p><button class="go" id="out">خروج</button><div id="admin"></div>`;
+  box.innerHTML = `<div class="profile"><i data-user>${esc((me.name || '?')[0])}</i><span><b data-user>${esc(me.name)}</b><small>${ROLES[me.role]}${me.role === 'leader' ? ': ' + (me.meetings || []).map(i => M[i][0]).join('، ') : ''}</small></span><button type="button" id="out">خروج</button></div><div id="admin"></div>`;
   q('#out').onclick = () => A.signOut(auth);
   if (me?.role !== 'admin') return;
-  const opts = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
-  const meets = Object.fromEntries(M.map((m, i) => [i, m[0]]));
-  q('#admin').innerHTML = '<h2>الطلبات والحسابات</h2><div id="list"></div>';
+  const opts = sel => Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
+  const TABS = { all: 'الكل', pending: 'طلبات جديدة', leader: 'المسؤولين', admin: 'الأدمن' }, STEP = 20;
+  let users = [], tab = 'all', term = '', shown = STEP;
+  q('#admin').innerHTML = '<h2>الحسابات</h2><input id="find" type="search" placeholder="دور بالاسم أو الإيميل"><div id="tabs" class="chips"></div><div id="list"><p>جاري التحميل…</p></div><button type="button" id="more" class="chip" hidden>اعرض أكتر</button>';
+  const draw = () => {
+    q('#tabs').innerHTML = Object.entries(TABS).map(([k, v]) => `<button type="button" class="chip ${k === tab ? 'on' : ''}" data-tab="${k}" aria-pressed="${k === tab}"><span>${v}</span> ${users.filter(u => k === 'all' || u.role === k).length}</button>`).join('');
+    const found = users.filter(u => (tab === 'all' || u.role === tab) && `${u.name} ${u.email}`.toLowerCase().includes(term));
+    q('#list').innerHTML = found.slice(0, shown).map(u => `<details class="user" data-id="${esc(u.id)}"><summary><i data-user>${esc((u.name || '?')[0])}</i><span><b data-user>${esc(u.name)}</b><small data-user>${esc(u.email)}</small></span><em class="${esc(u.role)}">${ROLES[u.role] || ''}</em></summary>
+      <form><label>الصلاحية<select name="r">${opts(u.role === 'pending' ? 'member' : u.role)}</select></label><fieldset><legend>الاجتماعات المسؤول عنها</legend>${M.map((m, i) => `<label><input type="checkbox" value="${i}" ${(u.meetings || []).includes(String(i)) ? 'checked' : ''}><span>${m[0]}</span></label>`).join('')}</fieldset><button class="go">${u.role === 'pending' ? 'موافقة' : 'حفظ'}</button></form></details>`).join('') || '<p class="empty">مفيش حسابات هنا.</p>';
+    q('#more').hidden = found.length <= shown;
+  };
   const list = async () => {
     const snap = await F.getDocs(F.collection(db, 'users'));
-    const docs = snap.docs.sort((a, b) => (b.data().role === 'pending') - (a.data().role === 'pending'));
-    q('#list').innerHTML = docs.map(d => { const u = d.data(); if (d.id === uid) return '';
-      return `<form class="row" style="display:block" data-id="${d.id}"><b data-user>${esc(u.name)}</b> <small data-user>${esc(u.email)}</small> <small>${ROLES[u.role]}</small><select name="r">${opts(ROLES, u.role === 'pending' ? 'member' : u.role)}</select><div class="checks">${M.map((m, i) => `<label><input type="checkbox" value="${i}" ${(u.meetings || []).includes(String(i)) ? 'checked' : ''}>${m[0]}</label>`).join('')}</div><button class="go">${u.role === 'pending' ? 'موافقة' : 'حفظ'}</button></form>`; }).join('') || '<p>مفيش طلبات.</p>';
+    users = snap.docs.filter(d => d.id !== uid).map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.role === 'pending') - (a.role === 'pending') || String(a.name).localeCompare(String(b.name), 'ar'));
+    draw();
   };
-  q('#list').onsubmit = e => { e.preventDefault(); const f = e.target;
-    F.updateDoc(F.doc(db, 'users', f.dataset.id), { role: f.r.value, meetings: [...f.querySelectorAll('input:checked')].map(c => c.value) }).then(list, () => alert('ما اتحفظش')); };
-  list();
+  q('#find').oninput = e => { term = e.target.value.trim().toLowerCase(); shown = STEP; draw(); };
+  q('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; shown = STEP; draw(); };
+  q('#more').onclick = () => { shown += STEP; draw(); };
+  q('#list').onsubmit = e => { e.preventDefault(); const f = e.target, role = f.r.value;
+    const meetings = role === 'leader' ? [...f.querySelectorAll('input:checked')].map(c => c.value) : [];
+    if (role === 'leader' && !meetings.length) return alert('اختار اجتماع واحد على الأقل للمسؤول');
+    F.updateDoc(F.doc(db, 'users', f.closest('.user').dataset.id), { role, meetings }).then(() => { alert('اتحفظ'); return list(); }, () => alert('ما اتحفظش')); };
+  list().catch(e => { console.error(e); q('#list').innerHTML = '<p class="empty">ما قدرناش نحمّل الحسابات. اتأكد من النت وافتح الصفحة تاني.</p>'; });
   scheduleAdmin(F, db);
 };
 

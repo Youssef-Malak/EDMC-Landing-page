@@ -127,6 +127,19 @@ html[dir=ltr] #side{right:auto;left:0;border-radius:0 28px 28px 0;transform:tran
 header .brand b{flex:0 1 auto;min-width:0;white-space:normal;line-height:1.3;font-size:clamp(12px,3.5vw,18px)}
 html[lang=en] .hero h1{font-size:clamp(25px,2.4vw,40px);line-height:1.6}
 html[lang=en] .pen.txt{display:none}
+.profile,.user summary{display:flex;align-items:center;gap:12px}
+.profile{margin-bottom:28px}.profile span,.user summary span{flex:1;min-width:0;line-height:1.5}.profile b,.profile small,.user b,.user small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile b{font-size:20px}.profile small,.user small{opacity:.75}
+.profile i,.user i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--acc);color:var(--bg)}
+.profile button{flex:none;font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+#admin h2{font-size:24px}#admin .chip{cursor:pointer}
+#list{border-top:1px solid var(--line);margin-bottom:12px}#list .user{padding:0;border:0;border-bottom:1px solid var(--line)}
+.user summary{list-style:none;padding:10px 0;font-weight:400}.user summary::-webkit-details-marker{display:none}
+.user em{flex:none;font-style:normal;font-size:12px;padding:2px 10px;border-radius:12px;border:1px solid var(--line)}.user em.pending{background:var(--lamp);border-color:var(--lamp);color:#0e1a3a;font-weight:700}
+.user[open] form{padding:4px 0 14px}.user fieldset{border:0;padding:0;margin:0 0 12px;display:none;flex-wrap:wrap;gap:8px}.user legend{margin-bottom:6px;font-size:14px}.user form:has(option[value=leader]:checked) fieldset{display:flex}
+.user fieldset label{cursor:pointer}.user fieldset input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.user fieldset span{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);font-size:14px}.user fieldset input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--bg)}.user fieldset input:focus-visible+span{outline:3px solid var(--lamp)}
+.user .go{margin:0}
+.fold{margin-top:28px;border-bottom:1px solid var(--line)}.fold summary{min-height:44px}.fold form{padding-top:12px}
+body:has(#acc) :is(#edit,#tools){display:none}
 </style></head><body><div id="bar"></div><header><button id="menu" aria-label="القايمة"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><a class="brand" href="#home" aria-label="الرئيسية"><img src="logo.png" alt="اللوجو"><b>كنيسة الإخوة بدير الملاك</b></a><button id="lang" type="button" onclick="setLang()" aria-label="English">EN</button><button id="mode" aria-label="الوضع الفاتح أو الغامق"><svg class="i" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg></button></header><main id="wrap"></main><nav></nav>
 <div id="veil"></div><aside id="side" aria-label="القايمة"></aside>
 <script src="config.js"></script>
@@ -159,7 +172,7 @@ return [f(t),f(new Date(+t+72e5)),'RRULE:FREQ=WEEKLY;BYDAY='+m[5].map(d=>DAY[d])
 const gcal=i=>{const[a,b,r]=times(i);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&'+new URLSearchParams({text:M[i][0]+' - كنيسة الإخوة',dates:a+'/'+b,ctz:'Africa/Cairo',recur:r,location:ADDR})};
 function ics(){const ev=picked().map(i=>{const[a,b,r]=times(i);return ['BEGIN:VEVENT','UID:edmc-'+i+'@edmc','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;TZID=Africa/Cairo:'+a,'DTEND;TZID=Africa/Cairo:'+b,r,'SUMMARY:'+M[i][0],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+M[i][0],'TRIGGER:-PT60M','END:VALARM','END:VEVENT'].join('\r\n')});
 const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EDMC//AR',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));l.download='edmc.ics';l.click()}
-const LEADS={0:[['الأخ يسري سميح']],1:[['الأخ منير سمير','01288469009'],['الأخ ديفيد هاني','01276555806']],3:[['الأخ يسري سميح']],4:[['الأخ يسري سميح','01281535089']],5:[['الأخ بيبو أميل','01279873362']],6:[['الأخت سامية سمير','01221807024']],7:[['الأخ إيهاب يؤانس','01287288111']]};
+const LEADS={0:[['الأخ يسري سميح','01281535089']],1:[['الأخ منير سمير','01288469009'],['الأخ ديفيد هاني','01276555806']],3:[['الأخ يسري سميح','01281535089']],4:[['الأخ يسري سميح','01281535089']],5:[['الأخ بيبو أميل','01279873362']],6:[['الأخت سامية سمير','01221807024']],7:[['الأخ إيهاب يؤانس','01287288111']]};
 const svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const FI={mail:'M3 6h18v12H3zM3 7l9 7 9-7',map:'M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zm0-10a2 2 0 100-4 2 2 0 000 4z',facebook:'M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8z',instagram:'M8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zM12 8a4 4 0 100 8 4 4 0 000-8zM17.5 6.5h.01',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-7 16-7 16 0'};
 const CALL='<svg class="i" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>';
