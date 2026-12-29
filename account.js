@@ -28,7 +28,7 @@ window.onView = () => {
     q('#req').onsubmit = e => { e.preventDefault(); request(e.target.n.value.trim()); };
     return;
   }
-  box.innerHTML = `<h2>${esc(me.name)}</h2><p>${ROLES[me.role]}${me.role === 'leader' ? ': ' + (me.meetings || []).map(i => M[i][0]).join('، ') : ''}</p><button class="go" id="out">خروج</button><div id="admin"></div>`;
+  box.innerHTML = `<h2 data-user>${esc(me.name)}</h2><p>${ROLES[me.role]}${me.role === 'leader' ? ': ' + (me.meetings || []).map(i => M[i][0]).join('، ') : ''}</p><button class="go" id="out">خروج</button><div id="admin"></div>`;
   q('#out').onclick = () => A.signOut(auth);
   if (me?.role !== 'admin') return;
   const opts = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
@@ -38,7 +38,7 @@ window.onView = () => {
     const snap = await F.getDocs(F.collection(db, 'users'));
     const docs = snap.docs.sort((a, b) => (b.data().role === 'pending') - (a.data().role === 'pending'));
     q('#list').innerHTML = docs.map(d => { const u = d.data(); if (d.id === uid) return '';
-      return `<form class="row" style="display:block" data-id="${d.id}"><b>${esc(u.name)}</b> <small>${esc(u.email)} · ${ROLES[u.role]}</small><select name="r">${opts(ROLES, u.role === 'pending' ? 'member' : u.role)}</select><div class="checks">${M.map((m, i) => `<label><input type="checkbox" value="${i}" ${(u.meetings || []).includes(String(i)) ? 'checked' : ''}>${m[0]}</label>`).join('')}</div><button class="go">${u.role === 'pending' ? 'موافقة' : 'حفظ'}</button></form>`; }).join('') || '<p>مفيش طلبات.</p>';
+      return `<form class="row" style="display:block" data-id="${d.id}"><b data-user>${esc(u.name)}</b> <small data-user>${esc(u.email)}</small> <small>${ROLES[u.role]}</small><select name="r">${opts(ROLES, u.role === 'pending' ? 'member' : u.role)}</select><div class="checks">${M.map((m, i) => `<label><input type="checkbox" value="${i}" ${(u.meetings || []).includes(String(i)) ? 'checked' : ''}>${m[0]}</label>`).join('')}</div><button class="go">${u.role === 'pending' ? 'موافقة' : 'حفظ'}</button></form>`; }).join('') || '<p>مفيش طلبات.</p>';
   };
   q('#list').onsubmit = e => { e.preventDefault(); const f = e.target;
     F.updateDoc(F.doc(db, 'users', f.dataset.id), { role: f.r.value, meetings: [...f.querySelectorAll('input:checked')].map(c => c.value) }).then(list, () => alert('ما اتحفظش')); };
@@ -60,10 +60,13 @@ window.isOff = (i, d) => { const t = new Date(new Date().toLocaleString('en-US',
   const day = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   return SCHEDULE.info(i, OV).skip.includes(day); };
 function editToggle() { q('#edit')?.remove(); document.documentElement.classList.remove('editing');
+  q('#tools')?.remove();
   if (me?.role !== 'admin' && me?.role !== 'leader') return;
   const b = document.createElement('button'); b.id = 'edit'; b.type = 'button'; b.textContent = 'وضع التعديل';
   b.onclick = () => { b.textContent = document.documentElement.classList.toggle('editing') ? 'خلصت تعديل' : 'وضع التعديل'; };
-  document.body.append(b); }
+  document.body.append(b);
+  q('#tools')?.remove(); const bar = el('div'); bar.id = 'tools';
+  bar.append(btn('go', 'ضيف وعظة', () => addSermon(null)), btn('go', 'ضيف مناسبة', () => addEvent(''))); document.body.append(bar); }
 function pen(parent, cls, label, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pen ' + cls; b.textContent = '✎'; b.title = label; b.setAttribute('aria-label', label);
   b.onclick = e => { e.preventDefault(); e.stopPropagation(); fn(); }; parent.append(b); }
 function ask2(html, save) { const d = document.createElement('dialog');
@@ -128,6 +131,7 @@ async function start() {
     if (d.id[0] === 'm') { const n = M[d.id.slice(1)]?.[0]; if (!n) return; CONFIG.photos['صورة ' + n] = CONFIG.photos['صورة غلاف ' + n] = data; } else CONFIG.photos[tag] = data; }); show(true); });
   F.onSnapshot(F.doc(db, 'config', 'schedule'), d => applySchedule(d.data()));
   F.onSnapshot(F.query(F.collection(db, 'sermons'), F.orderBy('date', 'desc'), F.limit(40)), s => { SERMONS = s.docs.map(d => ({ id: d.id, ...d.data() })); show(true); }, e => console.error(e));
+  F.onSnapshot(F.query(F.collection(db, 'events'), F.where('date', '>=', today()), F.orderBy('date')), s => { EVENTS = s.docs.map(d => ({ id: d.id, ...d.data() })); show(true); }, e => { console.error(e); EVENTS = false; show(true); });
   A.onAuthStateChanged(auth, async user => {
     uid = user?.uid; me = null;
     if (user) me = (await F.getDoc(F.doc(db, 'users', uid)).catch(() => null))?.data() || null;
@@ -160,13 +164,42 @@ function watchAlbum(i) { if (i in ALBUMS) return; ALBUMS[i] = null; const { F, d
     ALBUMS[i] = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => SAFE.test(p.data)).sort((a, b) => b.at - a.at);
     if (location.hash === '#m' + i) show(true);
   }, e => console.error(e)); }
-function extras() { if (!api) return;
+const user = e => { e.dataset.user = ''; e.dir = 'auto'; return e; };
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+var EVENTS = null;
+function addEvent(only) { const { F, db } = api, list = mine(), admin = me?.role === 'admin';
+  if (!admin && !list.length) return alert('حسابك مالوش صلاحية للتعديل ده');
+  const f = ask2(`<h2>مناسبة جديدة</h2><input name="title" placeholder="اسم المناسبة" maxlength="120" required><textarea name="details" rows="4" placeholder="التفاصيل" maxlength="1500" required></textarea><label>تاريخ المناسبة<input name="date" type="date" min="${today()}" required></label><select name="meeting">${admin ? '<option value="">مناسبة عامة</option>' : ''}${list.map(i => `<option value="${i}">${M[i][0]}</option>`).join('')}</select><label>صورة (اختياري)<input name="pic" type="file" accept="image/*"></label>`, async f => {
+    const data = f.pic.files[0] ? await shrink(f.pic.files[0], 1200, 300000) : '';
+    await F.addDoc(F.collection(db, 'events'), { title: f.title.value.trim(), details: f.details.value.trim(), date: f.date.value, meeting: f.meeting.value, data });
+  });
+  if (only !== '' && only !== null) f.meeting.value = String(only); }
+function events() { document.querySelectorAll('#wrap .evs').forEach(box => {
+  const m = box.dataset.m, onMeeting = m !== undefined;
+  box.replaceChildren();
+  if (!api || !EVENTS) { if (!onMeeting) box.append(el('p', 'empty', failed || EVENTS === false ? 'ما قدرناش نحمّل المناسبات. اتأكد من النت وافتح الصفحة تاني.' : 'بيحمّل المناسبات…')); return; }
+  let list = EVENTS.filter(e => e.date >= today() && (!onMeeting || e.meeting === m));
+  if (box.dataset.max) list = list.slice(0, +box.dataset.max);
+  if (onMeeting && list.length) box.append(el('h2', '', 'مناسبات الاجتماع'));
+  if (!onMeeting && !list.length) box.append(el('p', 'empty', 'مفيش مناسبات قريبة'));
+  list.forEach(e => { const card = el('article', 'ev'), d = new Date(e.date + 'T12:00'), time = el('time'), body = el('div');
+    if (SAFE.test(e.data)) { const img = el('img'); img.src = e.data; img.alt = ''; card.append(img); }
+    time.dateTime = e.date; time.append(el('b', '', d.toLocaleDateString(LOC, { day: 'numeric' })), d.toLocaleDateString(LOC, { month: 'short' }));
+    body.append(user(el('h3', '', e.title)), el('small', '', d.toLocaleDateString(LOC, { weekday: 'long' })));
+    if (M[e.meeting]) body.append(el('small', '', M[e.meeting][0]));
+    body.append(user(el('p', '', e.details)));
+    if (can('m' + e.meeting)) body.append(remove('events', e.id, 'المناسبة دي'));
+    card.append(time, body); box.append(card); });
+  if (onMeeting ? can('m' + m) : (me?.role === 'admin' || mine().length)) box.append(btn('go add', 'ضيف مناسبة', () => addEvent(onMeeting ? m : '')));
+}); }
+function extras() { events(); if (!api) return;
   document.querySelectorAll('#wrap .sermons').forEach(box => { const m = box.dataset.m, i = m === undefined ? null : +m;
     const list = SERMONS.filter(s => (i === null || s.meeting === m) && M[s.meeting] && LINK.test(s.url)).slice(0, 5);
     box.replaceChildren();
     if (list.length) box.append(el('h2', '', 'آخر الوعظات'));
     list.forEach(s => { const card = el('div', 'sm'), a = el('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
-      a.append(el('b', '', s.title), el('small', '', `${s.speaker} · ${M[s.meeting][0]} · ${new Date(s.date + 'T12:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' })}`), el('span', '', 'اسمع الوعظة'));
+      const info = el('small'); info.append(user(el('span', '', s.speaker)), el('span', '', ` · ${M[s.meeting][0]}`), ` · ${new Date(s.date + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'long' })}`);
+      a.append(user(el('b', '', s.title)), info, el('span', '', 'اسمع الوعظة'));
       card.append(a); if (can('m' + s.meeting)) card.append(remove('sermons', s.id, 'الوعظة دي')); box.append(card); });
     if (i === null ? mine().length : can('m' + i)) box.append(btn('go add', 'ضيف وعظة', () => addSermon(i)));
   });

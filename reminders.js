@@ -3,7 +3,7 @@ const PRE = [[30,'نص ساعة'],[60,'ساعة'],[1440,'يوم']];
 const load = () => { try { return JSON.parse(localStorage.rem2) || {sound:true,m:{}}; } catch (e) { return window.REM2 || {sound:true,m:{}}; } };
 const save = s => { window.REM2 = s; try { localStorage.rem2 = JSON.stringify(s); } catch (e) {} sync(); show(true); };
 const before = o => (PRE.find(p => p[0] === o)?.[1]) || (o % 1440 === 0 ? o/1440+' يوم' : o % 60 === 0 ? o/60+' ساعة' : o+' دقيقة');
-const when = t => new Date(t).toLocaleString('ar-EG', { timeZone:'Africa/Cairo', weekday:'long', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' });
+const when = t => new Date(t).toLocaleString(LOC, { timeZone:'Africa/Cairo', weekday:'long', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' });
 function alerts() { const s = load(), now = Date.now();
   return SCHEDULE.upcoming(OV).flatMap(x => { const r = s.m[x.i]; return r?.on ? r.o.map(o => ({ ...x, o, fire: x.at - o*60000 })) : []; }).filter(a => a.fire > now).sort((a,b) => a.fire - b.fire); }
 function change(i, fn) { const s = load(), r = s.m[i] || { on:false, o:[] }; fn(r); r.o = [...new Set(r.o)].sort((a,b)=>a-b); s.m[i] = r; save(s); }
@@ -43,7 +43,7 @@ function applySchedule(ov) { OV = ov || {}; SCHEDULE.BASE.forEach((_,i) => { con
   M[i][1] = m.days.map(d => ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][d]).join(' و'); }); show(true); }
 next = () => SCHEDULE.upcoming(OV)[0].i;
 tick = () => { const el = document.querySelector('#cd'); if (!el) return; const x = SCHEDULE.upcoming(OV)[0], t = Math.round((x.at - Date.now())/1000);
-  el.innerHTML = [[t/86400,'يوم'],[t/3600%24,'ساعة'],[t/60%60,'دقيقة'],[t%60,'ثانية']].map(([v,l]) => `<span><b>${Math.floor(v).toLocaleString('ar-EG')}</b>${l}</span>`).join(''); };
+  el.innerHTML = [[t/86400,'يوم'],[t/3600%24,'ساعة'],[t/60%60,'دقيقة'],[t%60,'ثانية']].map(([v,l]) => `<span><b>${Math.floor(v).toLocaleString(LOC)}</b>${l}</span>`).join(''); };
 function scheduleAdmin(F, db) { const box = document.querySelector('#admin'); box.insertAdjacentHTML('beforeend', `<h2>تغيير موعد أو إلغاء</h2><form id="sch"><select name="i">${SCHEDULE.BASE.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('')}</select><select name="day"><option value="">نفس اليوم</option>${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select><label>ساعة جديدة<input name="time" type="time"></label><div id="skips" class="checks"></div><label>إلغاء يوم جديد<input name="skip" type="date"></label><button class="go">حفظ (الفاضي يرجع للأصلي)</button></form>`);
   const f = document.querySelector('#sch'), fill = () => { const o = OV[f.i.value] || {}; f.day.value = o.day ?? ''; f.time.value = o.time || ''; f.skip.value = '';
     document.querySelector('#skips').innerHTML = (o.skip || '').split(',').filter(Boolean).map(d => `<label><input type="checkbox" name="keep" value="${esc(d)}" checked>ملغي ${esc(d)}</label>`).join(''); }; f.i.onchange = fill; fill();
