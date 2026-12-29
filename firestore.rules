@@ -27,6 +27,26 @@ service cloud.firestore {
         && request.resource.data.data.size() < 750000
         && request.resource.data.data.matches('data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}');
     }
+    function mine(m) { return admin() || (leader() && m in me().meetings); }
+    match /sermons/{id} {
+      allow read: if true;
+      allow create: if mine(request.resource.data.meeting)
+        && request.resource.data.keys().hasOnly(['title','speaker','meeting','date','url'])
+        && request.resource.data.title is string && request.resource.data.title.size() <= 150
+        && request.resource.data.speaker is string && request.resource.data.speaker.size() <= 80
+        && request.resource.data.date is string && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.url is string && request.resource.data.url.size() <= 500
+        && request.resource.data.url.matches('https://.+');
+      allow delete: if mine(resource.data.meeting);
+    }
+    match /albums/{id} {
+      allow read: if true;
+      allow create: if mine(request.resource.data.meeting)
+        && request.resource.data.keys().hasOnly(['meeting','at','data'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 320000
+        && request.resource.data.data.matches('data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}');
+      allow delete: if mine(resource.data.meeting);
+    }
     match /config/schedule {
       allow read: if true;
       allow create: if admin() || (leader() && request.resource.data.keys().hasOnly(me().meetings));

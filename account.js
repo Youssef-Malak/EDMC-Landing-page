@@ -5,6 +5,7 @@ const ERR = { 'auth/email-already-in-use': 'الإيميل ده متسجل قب�
 
 window.onView = () => {
   paint();
+  extras();
   const box = q('#acc'); if (!box) return;
   if (!C.apiKey) { box.innerHTML = '<h2>الحسابات</h2><p>لسه Firebase ما اتربطش. حط البيانات في config.js</p>'; return; }
   if (failed) { box.innerHTML = '<h2>الحسابات</h2><p>التحميل ما تمش. اتأكد من النت وجرّب تاني.</p><button class="go" onclick="location.reload()">جرّب تاني</button>'; return; }
@@ -68,11 +69,11 @@ function pen(parent, cls, label, fn) { const b = document.createElement('button'
 function ask2(html, save) { const d = document.createElement('dialog');
   d.innerHTML = `<form>${html}<button class="go">حفظ</button><button type="button" class="go">إلغاء</button></form>`; document.body.append(d);
   const f = d.firstChild; f.lastChild.onclick = () => d.close(); d.onclose = () => d.remove();
-  f.onsubmit = async e => { e.preventDefault(); try { await save(f); d.close(); } catch (err) { alert(ERR[err.code] || 'ما اتحفظش. جرّب تاني'); } };
+  f.onsubmit = async e => { e.preventDefault(); try { await save(f); d.close(); } catch (err) { alert(err.message === 'link' ? 'الرابط لازم يبدأ بـ https://' : ERR[err.code] || 'ما اتحفظش. جرّب تاني'); } };
   d.showModal(); return f; }
-async function shrink(file) { const img = await createImageBitmap(file); let w = 1400, out;
+async function shrink(file, w = 1400, max = 700000) { const img = await createImageBitmap(file); let out;
   do { const k = Math.min(1, w / img.width), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', .75); w *= .8; } while (out.length > 700000);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', .75); w *= .8; } while (out.length > max);
   return out; }
 function photo(tag) { const i = M.findIndex(m => tag === 'صورة غلاف ' + m[0] || tag === 'صورة ' + m[0]);
   return i < 0 ? { id: 'p' + hash(tag), scope: 'site' } : { id: 'm' + i, scope: 'm' + i }; }
@@ -126,6 +127,7 @@ async function start() {
     if (typeof data !== 'string' || !SAFE.test(data)) return;
     if (d.id[0] === 'm') { const n = M[d.id.slice(1)]?.[0]; if (!n) return; CONFIG.photos['صورة ' + n] = CONFIG.photos['صورة غلاف ' + n] = data; } else CONFIG.photos[tag] = data; }); show(true); });
   F.onSnapshot(F.doc(db, 'config', 'schedule'), d => applySchedule(d.data()));
+  F.onSnapshot(F.query(F.collection(db, 'sermons'), F.orderBy('date', 'desc'), F.limit(40)), s => { SERMONS = s.docs.map(d => ({ id: d.id, ...d.data() })); show(true); }, e => console.error(e));
   A.onAuthStateChanged(auth, async user => {
     uid = user?.uid; me = null;
     if (user) me = (await F.getDoc(F.doc(db, 'users', uid)).catch(() => null))?.data() || null;
@@ -134,5 +136,53 @@ async function start() {
     editToggle(); drawer(); show(true);
   });
 }
+// ---- الوعظات وألبومات الاجتماعات ----
+var SERMONS = [], ALBUMS = {};
+const LINK = /^https:\/\/[^\s"'<>]+$/, MAXPICS = 20;
+const mine = () => M.map((m, i) => i).filter(i => can('m' + i));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+const remove = (col, id, what) => btn('del', 'امسح', () => { if (confirm('تمسح ' + what + '؟')) api.F.deleteDoc(api.F.doc(api.db, col, id)).catch(e => alert(ERR[e.code] || 'ما اتمسحش. جرّب تاني')); });
+function addSermon(only) { const { F, db } = api, list = only === null ? mine() : [only];
+  const f = ask2(`<h2>وعظة جديدة</h2><input name="title" placeholder="عنوان الخدمة" maxlength="150" required><input name="speaker" placeholder="اسم الخادم" maxlength="80" required><select name="meeting">${list.map(i => `<option value="${i}">${M[i][0]}</option>`).join('')}</select><label>تاريخ الخدمة<input name="date" type="date" required></label><input name="url" type="url" placeholder="رابط الوعظة (https://)" maxlength="500" required>`, async f => {
+    const url = f.url.value.trim();
+    if (!LINK.test(url)) throw new Error('link');
+    await F.addDoc(F.collection(db, 'sermons'), { title: f.title.value.trim(), speaker: f.speaker.value.trim(), meeting: f.meeting.value, date: f.date.value, url });
+  });
+  f.date.value = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()); }
+async function addPhotos(i, files) { const { F, db } = api, have = ALBUMS[i]?.length || 0;
+  if (have + files.length > MAXPICS) return alert(`الألبوم آخره ${MAXPICS} صورة، وفيه دلوقتي ${have}`);
+  let failed = 0;
+  for (const file of files) try { await F.addDoc(F.collection(db, 'albums'), { meeting: String(i), at: Date.now(), data: await shrink(file, 1200, 300000) }); } catch (e) { console.error(e); failed++; }
+  if (failed) alert(`${failed} صورة ما اترفعتش. اتأكد إنها JPG أو PNG وجرّب تاني`); }
+function watchAlbum(i) { if (i in ALBUMS) return; ALBUMS[i] = null; const { F, db } = api;
+  F.onSnapshot(F.query(F.collection(db, 'albums'), F.where('meeting', '==', String(i))), s => {
+    ALBUMS[i] = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => SAFE.test(p.data)).sort((a, b) => b.at - a.at);
+    if (location.hash === '#m' + i) show(true);
+  }, e => console.error(e)); }
+function extras() { if (!api) return;
+  document.querySelectorAll('#wrap .sermons').forEach(box => { const m = box.dataset.m, i = m === undefined ? null : +m;
+    const list = SERMONS.filter(s => (i === null || s.meeting === m) && M[s.meeting] && LINK.test(s.url)).slice(0, 5);
+    box.replaceChildren();
+    if (list.length) box.append(el('h2', '', 'آخر الوعظات'));
+    list.forEach(s => { const card = el('div', 'sm'), a = el('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+      a.append(el('b', '', s.title), el('small', '', `${s.speaker} · ${M[s.meeting][0]} · ${new Date(s.date + 'T12:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' })}`), el('span', '', 'اسمع الوعظة'));
+      card.append(a); if (can('m' + s.meeting)) card.append(remove('sermons', s.id, 'الوعظة دي')); box.append(card); });
+    if (i === null ? mine().length : can('m' + i)) box.append(btn('go add', 'ضيف وعظة', () => addSermon(i)));
+  });
+  const box = q('#album'); if (!box) return;
+  const i = +box.dataset.m, pics = ALBUMS[i] || [], edit = can('m' + i);
+  watchAlbum(i); box.replaceChildren();
+  if (pics.length) { const grid = el('div', 'album');
+    pics.forEach(p => { const fig = el('figure'), img = el('img'); img.src = p.data; img.alt = 'صورة من ' + M[i][0]; img.loading = 'lazy';
+      img.onclick = () => { const d = el('dialog', 'view'), big = el('img'); big.src = p.data; big.alt = img.alt; d.append(big, btn('go', 'اقفل', () => d.close())); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); };
+      fig.append(img); if (edit) fig.append(remove('albums', p.id, 'الصورة دي')); grid.append(fig); });
+    box.append(el('h2', '', 'ألبوم الصور'), grid); }
+  if (edit) { const input = el('input'); input.type = 'file'; input.accept = 'image/*'; input.multiple = true; input.hidden = true;
+    const add = btn('go add', 'ضيف صور للألبوم', () => input.click());
+    input.onchange = async () => { add.disabled = true; add.textContent = 'بيرفع الصور…'; await addPhotos(i, [...input.files]); add.disabled = false; add.textContent = 'ضيف صور للألبوم'; input.value = ''; };
+    box.append(add, input); }
+}
+
 if (C.apiKey) start().catch(e => { console.error(e); failed = true; show(true); });
 onView();
