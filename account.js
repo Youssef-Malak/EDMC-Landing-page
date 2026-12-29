@@ -58,6 +58,11 @@ window.isOff = (i, d) => { const t = new Date(new Date().toLocaleString('en-US',
   t.setDate(t.getDate() + (d - t.getDay() + 7) % 7);
   const day = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   return SCHEDULE.info(i, OV).skip.includes(day); };
+function editToggle() { q('#edit')?.remove(); document.documentElement.classList.remove('editing');
+  if (me?.role !== 'admin' && me?.role !== 'leader') return;
+  const b = document.createElement('button'); b.id = 'edit'; b.type = 'button'; b.textContent = 'وضع التعديل';
+  b.onclick = () => { b.textContent = document.documentElement.classList.toggle('editing') ? 'خلصت تعديل' : 'وضع التعديل'; };
+  document.body.append(b); }
 function pen(parent, cls, label, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pen ' + cls; b.textContent = '✎'; b.title = label; b.setAttribute('aria-label', label);
   b.onclick = e => { e.preventDefault(); e.stopPropagation(); fn(); }; parent.append(b); }
 function ask2(html, save) { const d = document.createElement('dialog');
@@ -86,7 +91,7 @@ function paint() {
   const route = location.hash.slice(1) || 'home', wrap = q('#wrap'), mi = /^m\d$/.test(route) ? +route[1] : null, scope = mi === null ? 'site' : route;
   if (route === 'account' || route === 'reminders') return;
   wrap.querySelectorAll('.pen, .meet-off').forEach(x => x.remove());
-  wrap.querySelectorAll('h1,h2,h3,p,small,span,b,li').forEach(el => {
+  wrap.querySelectorAll('p').forEach(el => {
     if (el.closest('.cd,.week,.row,.lead,.strip,footer,.tag,.off') || ![...el.childNodes].every(n => n.nodeType === 3 || n.nodeName === 'BR')) return;
     el.dataset.o ??= el.textContent; if (!el.dataset.o.trim()) return;
     const key = hash(route + '|' + el.dataset.o), val = TEXTS[scope]?.[key];
@@ -94,7 +99,7 @@ function paint() {
     if (can(scope)) pen(el, 'txt', 'تعديل الكتابة', () => { const f = ask2('<textarea name="t" rows="5"></textarea><small>سيبها فاضية علشان ترجع للأصل</small>',
       f => api.F.setDoc(api.F.doc(api.db, 'texts', scope), { [key]: f.t.value.trim() || api.F.deleteField() }, { merge: true })); f.t.value = val ?? el.dataset.o; });
   });
-  wrap.querySelectorAll('[data-ph]').forEach(el => { const tag = el.dataset.ph, p = photo(tag);
+  wrap.querySelectorAll('[data-ph]').forEach(el => { if (el.classList.contains('mc')) return; const tag = el.dataset.ph, p = photo(tag);
     if (can(p.scope)) pen(el, 'img', 'تغيير الصورة', () => ask2('<input name="f" type="file" accept="image/*" required>',
       async f => api.F.setDoc(api.F.doc(api.db, 'media', p.id), { scope: p.scope, tag, data: await shrink(f.f.files[0]) })));
   });
@@ -126,8 +131,8 @@ async function start() {
     if (user) me = (await F.getDoc(F.doc(db, 'users', uid)).catch(() => null))?.data() || null;
     window.ME = me && { name: me.name, role: ROLES[me.role] };
     if (user && !me && window.NEWNAME) { const n = window.NEWNAME; window.NEWNAME = ''; await request(n); }
-    drawer(); show(true);
+    editToggle(); drawer(); show(true);
   });
 }
-if (C.apiKey) start().catch(e => { console.error(e); failed = true; onView(); });
+if (C.apiKey) start().catch(e => { console.error(e); failed = true; show(true); });
 onView();
