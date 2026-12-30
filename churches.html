@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>(()=>{let t;try{t=localStorage.theme}catch(e){}const d=t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.classList.toggle('dk',d)})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%230e1a3a%22/%3E%3Cpath%20d%3D%22M10%2033V18c0-6%204-10%2010-11%206%201%2010%205%2010%2011v15z%22%20fill%3D%22none%22%20stroke%3D%22%23ffbe55%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M20%2015v13M15%2020h10%22%20stroke%3D%22%23f7f4ea%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e1a3a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل كنائس الإخوة في مصر | أقرب كنيسة إليك</title>
+<meta name="description" content="ابحث في دليل كنائس الإخوة في مصر بالاسم أو المحافظة أو المنطقة، واعرف أقرب كنيسة إليك على الخريطة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دليل كنائس الإخوة في مصر">
+<meta property="og:title" content="دليل كنائس الإخوة في مصر | أقرب كنيسة إليك">
+<meta property="og:description" content="ابحث في دليل كنائس الإخوة في مصر بالاسم أو المحافظة أو المنطقة، واعرف أقرب كنيسة إليك على الخريطة.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="دليل كنائس الإخوة في مصر. ابحث بالاسم أو المحافظة أو المركز واعرف أقرب كنيسة إليك مع العنوان والهاتف ورابط الخريطة.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<style>
+:root{--bg:#f4f6fc;--card:#ffffff;--fg:#0e1a3a;--mute:#5d6b74;--line:#e6dfd2;--navy:#0e1a3a;--navy2:#0f2a3d;--accent:#2b49c9;--onacc:#fff;--gold:#ffbe55;--goldsoft:#f4ead3;--goldfg:#6e531c;--water:#9cc7d3;
+--head:'El Messiri','IBM Plex Sans Arabic',Tahoma,sans-serif;--body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--shadow:0 6px 24px rgba(22,58,82,.08);color-scheme:light}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--body);padding-bottom:env(safe-area-inset-bottom)}
+.w{width:100%;max-width:1180px;margin-inline:auto;padding-inline:16px}
+h1,h2,h3{font-family:var(--head);line-height:1.45;margin:0}
+button,input,select,.btn{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500}
+button:disabled{opacity:.65;cursor:progress}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:radial-gradient(1000px 420px at 50% -10%,#2a5b75 0,transparent 70%),linear-gradient(180deg,var(--navy),var(--navy2));color:#f4f6fc;padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;direction:ltr}
+.brand svg{width:34px;height:34px;flex:none}
+.hero button.ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.intro{text-align:center;padding-block:26px 46px;max-width:720px}
+.intro h1{font-size:clamp(28px,6.2vw,48px)}
+.intro p{margin:10px auto 0;color:#c9dbe3;max-width:52ch}
+.cta{margin-top:26px;background:var(--gold);border-color:var(--gold);color:#0e1a3a;font-weight:700;font-size:19px;padding:16px 34px;border-radius:99px;box-shadow:0 8px 30px rgba(201,164,92,.35)}
+.hsearch{display:flex;gap:8px;margin:22px auto 0;max-width:560px}
+.hsearch input{flex:1;min-width:0;background:#ffffff;color:#0e1a3a;border-color:transparent}
+.hero .hsearch button{background:rgba(255,255,255,.1)}
+.link{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;min-height:36px;font-weight:400}
+.manual{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.manual select{flex:1 1 180px;min-width:0;background:#ffffff;color:#0e1a3a}
+.status{margin:12px 0 0;min-height:1.7em;font-size:14px}
+main{padding-block:22px 40px}
+.nearest{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:var(--shadow)}
+.nearest>div:first-child{flex:1 1 280px;min-width:0}
+.nearest small{color:var(--goldfg);font-weight:700}
+.nearest h2{font-size:23px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto auto;gap:10px;align-items:end}
+.filters.typed{grid-template-columns:2fr 1fr 1fr 1fr auto auto}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.filters input,.filters select{width:100%}
+.count{margin:12px 0;color:var(--mute);font-size:14px}
+.tabs{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.list{display:flex;flex-direction:column;gap:12px;min-width:0}
+.church{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s}
+.church:hover,.church.sel{border-color:var(--accent)}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.church h3{font-size:18px}
+.church h3 button{all:unset;cursor:pointer}
+.church h3 button:focus-visible{outline:3px solid var(--gold)}
+.km{flex:none;text-align:center;background:var(--goldsoft);color:var(--goldfg);border-radius:12px;padding:4px 10px;font-weight:700;line-height:1.4;font-size:15px}
+.km small{display:block;font-weight:400;font-size:11px}
+.meta{color:var(--mute);font-size:14px}
+.addr{font-size:14px;margin-top:4px}
+.eta{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--accent);margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .btn,.acts button{font-size:14px;padding:6px 14px;min-height:40px}
+.empty{text-align:center;padding:30px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--mute)}
+.mapbox{position:sticky;top:12px;min-width:0}
+#map{height:min(74vh,660px);border-radius:18px;border:1px solid var(--line);background:#e9eef0;direction:ltr;isolation:isolate}
+.mapnote{font-size:12px;color:var(--mute);margin-top:6px}
+.pin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#2b49c9;color:#fff;border:2px solid #fff;font:700 12px var(--body);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin.near{background:#ffbe55;color:#0e1a3a}
+.me{width:100%;height:100%;border-radius:50%;background:#2979ff;border:3px solid #fff;box-shadow:0 0 0 7px rgba(41,121,255,.25)}
+.leaflet-container{font-family:var(--body)}
+.leaflet-popup-content{direction:rtl;text-align:start;max-height:220px;overflow:auto}
+[dir=ltr] .leaflet-popup-content{direction:ltr}
+.leaflet-popup-content button{display:block;width:100%;margin-top:6px;background:#fff;color:#0e1a3a;border-color:#dfe3f3;font-size:13px}
+.leaflet-tooltip.city{background:none;border:0;box-shadow:none;color:#4a5b66;font-size:12px}
+.leaflet-tooltip.city:before{display:none}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100% - 24px));max-height:88vh;background:var(--card);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,30,44,.6)}
+.dhead{display:flex;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;padding:16px 18px}
+.dhead button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);min-width:44px;padding:0;flex:none;align-self:flex-start}
+.dbody{padding:6px 18px 20px}
+.field{padding-block:10px;border-bottom:1px solid var(--line)}
+.field b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.note{background:var(--goldsoft);color:var(--goldfg);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:12px}
+.ph{direction:ltr;unicode-bidi:isolate}
+footer{border-top:1px solid var(--line);padding-block:20px 30px;color:var(--mute);font-size:13px}
+@media (max-width:860px){
+ .filters,.filters.typed{grid-template-columns:1fr 1fr}
+ .filters .q{grid-column:1/-1}
+ .split{grid-template-columns:minmax(0,1fr)}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+ .tabs button[aria-pressed=true]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+ .split[data-view=list] .mapbox{display:none}
+ .split[data-view=map] .list{display:none}
+ .mapbox{position:static}
+ #map{height:66vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body.detail>:not(#page):not(footer):not(script):not(.topnav):not(#drawer){display:none!important}
+#page{padding-block:calc(14px + env(safe-area-inset-top)) 32px;max-width:720px}
+#page h1{font-size:clamp(24px,5vw,34px);margin-block:14px}
+#page .field{padding-block:10px;border-bottom:1px solid var(--line)}
+#page .field b{display:block;color:var(--mute);font-size:14px}
+#mini{height:260px;border:1px solid var(--line);border-radius:12px;margin-top:8px;isolation:isolate}
+#page button:disabled{cursor:not-allowed}
+.warn{display:inline-block;background:var(--goldsoft);color:var(--goldfg);border-radius:8px;padding:0 8px;font-size:13px;margin-inline-start:8px}
+.bar{flex-wrap:wrap}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.form label{display:block}.form input,.form select,#page textarea,#page>input{display:block;width:100%}
+#page textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:90px;margin-block:8px}
+.form textarea,.form>p,.form>.primary{grid-column:1/-1}
+.find{display:flex;gap:8px;flex:1 1 100%}.find input{flex:1;min-width:0;background:#ffffff;color:#0e1a3a}
+.hero .find button,.hero #pick,#sug button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+#sug{flex:1 1 100%;display:grid;gap:6px}
+.radius{margin-top:12px}.radius input{width:100%;padding:0;accent-color:var(--accent);background:none;border:0}
+.pin.approx{border:2px dashed #fff;opacity:.85}
+.picking{cursor:crosshair!important}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-block:12px}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.sec{margin-top:24px;font-size:21px}.pre{white-space:pre-line}
+#qr{background:#fff;padding:16px;border-radius:12px;width:max-content;max-width:100%;margin-block:10px}#qr img,#qr canvas{max-width:100%;height:auto}
+.form input[type=url]{direction:ltr}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+.split[data-view=list],.split[data-view=map]{grid-template-columns:minmax(0,1fr)}
+.split[data-view=list] .mapbox,.split[data-view=map] .list{display:none}
+.split[data-view=map] .mapbox{position:static}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{font-size:13px;padding:4px 12px;min-height:36px;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--goldsoft);color:var(--goldfg);border-color:var(--gold)}
+.follow{display:flex;gap:8px;align-items:center;font-size:14px;margin-block:6px;color:var(--fg)}
+.follow input{min-height:0;width:18px;height:18px}
+.clus{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#0e1a3a;color:#fff;border:3px solid #ffbe55;font-weight:700}
+.pc{padding-block:6px;border-bottom:1px solid #ddd}.pc .acts{margin-top:4px}.pc .acts a,.leaflet-popup-content .pc button{width:auto;display:inline-flex;background:#fff;color:#0e1a3a;border:1px solid #dfe3f3;font-size:13px;padding:4px 10px;min-height:34px;margin:0}
+@media (max-width:860px){.tabs .both{display:none}}
+.drop{position:absolute;z-index:2000;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(15,42,61,.2);max-height:320px;overflow:auto}
+.drop[hidden]{display:none}
+.drop button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:transparent;color:inherit;text-align:start;padding:10px 14px}
+.drop button:hover,.drop button[aria-selected=true]{background:var(--goldsoft);color:var(--goldfg)}
+.drop small{color:var(--mute);white-space:nowrap}
+.drop button.clear{justify-content:center;border-top:1px solid var(--line);color:var(--accent)}
+:root{--bg:#f4f6fc;--card:#ffffff;--fg:#0e1a3a;--mute:#66685f;--line:#dedbce;--navy:#0e1a3a;--navy2:#0e1a3a;--accent:#2b49c9;--onacc:#ffffff;--gold:#ffbe55;--goldsoft:#eee7d2;--goldfg:#665326;--water:#b9c4bd;--head:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif;--body:'IBM Plex Sans Arabic',Tahoma,sans-serif;--shadow:0 1px 3px rgba(14,26,58,.07)}
+
+h1,h2,h3{font-weight:600}
+.hero{background:var(--navy);color:#f4f6fc;border-bottom:3px solid var(--gold)}
+.intro p{color:#c9d1ee}.intro h1{font-size:clamp(26px,5vw,40px)}
+.cta{box-shadow:none;font-size:17px}
+button,input,select,.btn{border-radius:10px}
+.church,.nearest{border-radius:12px}.nearest{border-width:1px}
+svg.i{stroke-width:1.75}
+.pin{background:#2b49c9}.pin.near{background:#ffbe55}
+a.btn[href^="tel:"]::before,a.btn[href*="google.com/maps/dir"]::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+a.btn[href^="tel:"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h4l2%205-2.5%201.5a11%2011%200%200%200%205%205L15%2013l5%202v4a2%202%200%200%201-2%202A16%2016%200%200%201%203%206a2%202%200%200%201%202-2%22/%3E%3C/svg%3E")}
+a.btn[href*="maps/dir"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011l18-8-8%2018-2-8z%22/%3E%3C/svg%3E")}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.egypt{position:absolute;z-index:-1;inset-inline-end:max(0px,calc(50% - 590px));bottom:0;height:92%;max-width:52%;pointer-events:none}
+.egypt .land{fill:rgba(244,246,252,.05);stroke:rgba(255,190,85,.55);stroke-width:1.5;stroke-linejoin:round}
+.egypt .nile{fill:none;stroke:rgba(157,183,176,.55);stroke-width:2}
+.egypt circle{fill:#e8cf8e}.egypt .halo{opacity:.22}
+.hero .intro{display:flex;flex-direction:column;align-items:flex-start;text-align:start;max-width:1180px;padding-block:44px 56px}
+.hero .intro>*{max-width:min(560px,100%)}
+.hero .intro h1{font-size:clamp(36px,6.6vw,66px);font-weight:700;line-height:1.35}
+.hero .intro p{font-size:18px;margin:12px 0 0}
+.hero .hsearch{width:100%;margin:28px 0 0;padding:6px;background:#ffffff;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.hero .hsearch input{border:0;background:transparent}
+.hero .hsearch button{background:var(--navy);border-color:var(--navy);color:#ffffff}
+.hero .cta{margin-top:14px}
+@media(max-width:860px){.egypt{height:auto;width:100%;max-width:100%;top:0;bottom:auto;opacity:.3}.hero .intro{padding-block:30px 36px}}
+@media(prefers-reduced-motion:no-preference){
+.hero .intro>*{animation:rise .7s ease-out backwards}
+.hero .intro>:nth-child(2){animation-delay:.1s}.hero .intro>:nth-child(3){animation-delay:.2s}.hero .intro>:nth-child(4){animation-delay:.3s}.hero .intro>:nth-child(n+5){animation-delay:.4s}
+.egypt g{animation:fade .8s var(--d) backwards}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+.hero .intro h1{max-width:100%;text-wrap:balance}
+</style>
+<style>
+/* ---------- شاشة التحميل ---------- */
+.splash{display:none}
+html.splash-show .splash{display:flex;position:fixed;inset:0;z-index:10000;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#0e1a3a;color:#f4f6fc;text-align:center;transition:opacity .5s ease,visibility 0s .5s}
+html.splash-show.splash-out .splash{opacity:0;visibility:hidden;pointer-events:none}
+.splash-mark{width:clamp(108px,30vw,136px);height:auto;overflow:visible}
+.splash-mark .pin-line{fill:none;stroke:#ffbe55;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.splash-mark .church-line{fill:none;stroke:#f4f6fc;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.splash-mark .ring{fill:none;stroke:#ffbe55;stroke-width:1;opacity:.45;transform-box:fill-box;transform-origin:center}
+.splash-name{margin-top:28px;font:700 clamp(20px,5.6vw,27px)/1.4 'Alexandria',Tahoma,sans-serif}
+.splash-sub{margin-top:4px;font:400 15px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#c9d1ee}
+.splash-load{width:148px;height:2px;margin-top:30px;border-radius:2px;background:rgba(244,246,252,.16);overflow:hidden;direction:ltr}
+.splash-load i{display:block;height:100%;background:#ffbe55;transform-origin:left}
+[dir=rtl] .splash-load i{transform-origin:right}
+/* حركة الصفحة الرئيسية تنتظر حتى تبدأ شاشة التحميل بالاختفاء */
+html.splash-show:not(.splash-out) .hero .intro>*,html.splash-show:not(.splash-out) .egypt g{animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference){
+ .splash-show .pin-line{animation:sp-draw .8s ease-in-out backwards}
+ .splash-show .church-line{animation:sp-in .5s .45s ease-out backwards}
+ .splash-show .ring{animation:sp-ring 1.1s .6s ease-out backwards}
+ .splash-show .splash-name{animation:sp-in .6s .3s ease-out backwards}
+ .splash-show .splash-sub{animation:sp-in .6s .45s ease-out backwards}
+ .splash-show .splash-load i{animation:sp-fill 1.4s cubic-bezier(.4,0,.2,1) backwards}
+}
+@keyframes sp-draw{from{stroke-dashoffset:1}}
+@keyframes sp-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes sp-ring{from{opacity:0;transform:scale(.3)}}
+@keyframes sp-fill{from{transform:scaleX(0)}}
+</style>
+<script>
+/* تظهر مرة واحدة في الجلسة، ولا تظهر مع الروابط الداخلية أو المباشرة أو زر الرجوع */
+(function(){
+ var h=document.documentElement,seen=true,nav,internal=false;
+ try{seen=!!sessionStorage.getItem('bcf-splash');sessionStorage.setItem('bcf-splash','1')}catch(e){seen=false}
+ try{nav=performance.getEntriesByType('navigation')[0].type}catch(e){}
+ try{internal=new URL(document.referrer).origin===location.origin&&location.origin!=='null'}catch(e){}
+ h.classList.remove('splash-out');
+ h.classList.toggle('splash-show',!seen&&!internal&&!location.hash&&nav!=='back_forward');
+})();
+</script>
+<style>
+/* ---------- عرض الخريطة ---------- */
+.mapframe{position:relative;isolation:isolate}
+#map{box-shadow:0 10px 30px rgba(14,26,58,.14)}
+#map3d{position:absolute;inset:0;border-radius:18px;overflow:hidden;z-index:1;direction:ltr}
+.modes{position:absolute;top:10px;right:10px;z-index:1000;display:flex;gap:2px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.modes button{border:0;background:transparent;min-height:36px;padding:4px 12px;font-size:13px;border-radius:8px}
+.modes button[aria-pressed=true]{background:#0e1a3a;color:#ffffff}
+.mk{position:relative;width:36px;height:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));transform-origin:50% 100%;transition:transform .25s}
+.mk svg{display:block;width:100%;height:100%}
+.mk:hover{transform:scale(1.1)}
+.mk.sel{transform:scale(1.28)}
+.mk b{position:absolute;top:-6px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:#ffffff;color:#0e1a3a;border:1.5px solid #ffbe55;font:700 11px/17px var(--body);text-align:center}
+.clus{background:#0e1a3a;box-shadow:0 0 0 6px rgba(255,190,85,.28),0 3px 10px rgba(0,0,0,.3);border-width:2px;font-size:15px}
+.leaflet-popup-content-wrapper,.maplibregl-popup-content{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.maplibregl-popup-content{direction:rtl;text-align:start;max-height:220px;overflow:auto;color:#0e1a3a;font-family:var(--body)}
+[dir=ltr] .maplibregl-popup-content{direction:ltr}
+.maplibregl-popup-content .acts button,.maplibregl-popup-content .acts .btn{display:block;width:100%;margin-top:6px;background:#fff;color:#0e1a3a;border-color:#dfe3f3;font-size:13px}
+.mk.sel::after{content:"";position:absolute;left:4px;bottom:-7px;width:28px;height:14px;border:2px solid #ffbe55;border-radius:50%;z-index:-1;animation:mk-ring 1.1s ease-out 3 both}
+@keyframes mk-ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+.street-tiles{filter:saturate(.72) sepia(.08)}
+.clus{transition:transform .2s}.clus:hover{transform:scale(1.08)}
+.modes button{display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.modes button[hidden]{display:none}
+.modes button::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+.modes [data-mode=street]{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'/%3E%3C/svg%3E")}
+.modes [data-mode=sat]{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18'/%3E%3C/svg%3E")}
+.modes [data-mode="3d"]{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9'/%3E%3C/svg%3E")}
+.modes button[aria-busy=true]{animation:busy .9s ease-in-out infinite alternate}
+@keyframes busy{to{opacity:.55}}
+#map3d{transition:opacity .45s}#map3d.loading{opacity:0;pointer-events:none}
+#mapHome{position:absolute;right:10px;bottom:30px;z-index:1000;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:38px;padding:4px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.leaflet-bar{border:0!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important;border-radius:10px!important;overflow:hidden}
+@media (max-width:480px){.modes button::before{display:none}.modes button{padding:4px 10px}}
+@media (prefers-reduced-motion:reduce){.mk.sel::after,.modes button[aria-busy=true]{animation:none}#map3d,.clus,.mk{transition:none}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" role="status" aria-label="Brethren Churches Finder">
+ <svg class="splash-mark" viewBox="0 0 100 128" aria-hidden="true">
+  <ellipse class="ring" cx="50" cy="116" rx="17" ry="4.5"/>
+  <ellipse class="ring" cx="50" cy="116" rx="34" ry="9"/>
+  <path class="pin-line" pathLength="1" d="M50 5C73 8 88 25 88 47C88 72 66 94 50 115C34 94 12 72 12 47C12 25 27 8 50 5Z"/>
+  <g class="church-line">
+   <path d="M50 22v17M43.5 28.5h13"/>
+   <path d="M29 53L50 39l21 14"/>
+   <path d="M34 50v25h32V50"/>
+   <path d="M44 75V64c0-4 2.500-6.500 6-8c3.500 1.500 6 4 6 8v11"/>
+  </g>
+ </svg>
+ <div class="splash-name" dir="ltr">Brethren Churches Finder</div>
+ <div class="splash-sub" id="splashSub">دليل كنائس الإخوة في مصر</div>
+ <div class="splash-load" aria-hidden="true"><i></i></div>
+</div>
+<script>
+(function(){
+ var h=document.documentElement;
+ if(!h.classList.contains('splash-show'))return;
+ try{if(localStorage.getItem('lang')==='en')document.getElementById('splashSub').textContent='Brethren churches directory in Egypt'}catch(e){}
+ var start=Date.now(),done=false;
+ function hide(){
+  if(done)return;done=true;
+  h.classList.add('splash-out');
+  setTimeout(function(){h.classList.remove('splash-show','splash-out')},550);
+ }
+ function ready(){setTimeout(hide,Math.max(0,1500-(Date.now()-start)))}
+ document.addEventListener('DOMContentLoaded',ready);
+ setTimeout(hide,2500); /* حد أقصى حتى مع الإنترنت البطيء */
+ document.getElementById('splash').addEventListener('click',hide);
+ addEventListener('keydown',hide,{once:true});
+})();
+</script>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+ <symbol id="gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+ <symbol id="car" viewBox="0 0 24 24"><path d="M3 16v-4l2.2-5h13.6L21 12v4zM3 12h18M7 16v3M17 16v3"/></symbol>
+</svg>
+
+<nav class="topnav" id="topnav"><div class="w tn">
+ <a class="tn-home" href="#" data-go="home"><div class="brand">
+   <img src="logo.png" alt="">
+   <span>Brethren Churches Finder</span>
+  </div></a>
+ <div class="tn-links"><button data-go="home"></button><button data-go="map"></button><button data-go="dir"></button><button data-go="govs"></button><button data-go="meet"></button><button data-go="about"></button></div>
+ <div class="tn-acts"><button type="button" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><span></span></button><button type="button" id="lang"></button><button type="button" id="addTop"></button><button type="button" id="burger" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></nav>
+<dialog id="drawer"><div class="dr-head"><b></b><button type="button" id="drClose">✕</button></div><div class="dr-links"><button data-go="home"></button><button data-go="map"></button><button data-go="dir"></button><button data-go="govs"></button><button data-go="meet"></button><button data-go="about"></button><button data-act="suggest"></button><button data-act="lang"></button></div></dialog>
+<header class="hero">
+ <svg class="egypt" viewBox="-12 -12 680 608" aria-hidden="true"><path class="land" d="M16,3 L134,21 L230,51 L278,30 L304,14 L336,6 L379,11 L406,26 L443,36 L507,24 L545,132 L518,222 L510,237 L454,192 L422,108 L427,162 L470,228 L491,282 L577,462 L651,582 L16,582 L16,150 L0,96Z"/><path class="nile" d="M438,462 L438,360 L427,336 L374,306 L347,270 L323,216 L342,156 L350,99 L304,15"/><path class="nile" d="M350,99 L379,15"/><g style="--d:0.50s" transform="translate(438,457)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.53s" transform="translate(374,309)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.56s" transform="translate(353,289)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.59s" transform="translate(359,287)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.62s" transform="translate(357,284)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.65s" transform="translate(352,281)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.68s" transform="translate(355,280)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.71s" transform="translate(353,279)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.74s" transform="translate(349,270)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.77s" transform="translate(487,267)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.80s" transform="translate(327,256)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.83s" transform="translate(326,249)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.86s" transform="translate(328,238)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.89s" transform="translate(514,227)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.92s" transform="translate(328,226)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.95s" transform="translate(323,216)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:0.98s" transform="translate(343,159)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.01s" transform="translate(419,104)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.04s" transform="translate(348,101)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.07s" transform="translate(350,97)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.10s" transform="translate(347,97)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.13s" transform="translate(352,97)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.16s" transform="translate(354,96)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.19s" transform="translate(350,96)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.22s" transform="translate(353,95)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.25s" transform="translate(349,94)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.28s" transform="translate(354,94)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.31s" transform="translate(354,93)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.34s" transform="translate(358,92)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.37s" transform="translate(404,66)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.40s" transform="translate(379,58)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.43s" transform="translate(370,54)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.46s" transform="translate(345,44)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.49s" transform="translate(290,34)"><circle class="halo" r="9"/><circle r="3.2"/></g><g style="--d:1.52s" transform="translate(280,28)"><circle class="halo" r="9"/><circle r="3.2"/></g></svg>
+ <div class="w intro">
+  <h1 data-t="title">بيتك الروحي أقرب إليك</h1>
+  <p data-t="sub">اكتشف كنائس الإخوة واجتماعاتها في مختلف أنحاء مصر</p>
+  <div class="status" id="gmsg" role="status"></div>
+  <form class="hsearch" id="hform" role="search">
+   <input id="hq" type="search" data-ph="ph" data-al="searchL">
+   <button class="ghost" data-t="search"></button>
+  </form>
+  <button class="cta" id="cta" type="button"><svg class="i"><use href="#gps"/></svg><span data-t="cta"></span></button>
+  <button class="link" id="manualBtn" type="button" data-t="manual" aria-expanded="false"></button>
+  <div class="manual" id="manual" hidden>
+   <select id="ng" data-al="gov"></select>
+   <select id="na" data-al="area" disabled></select>
+   <button class="cta" id="go" type="button" style="margin:0;font-size:16px;padding:8px 24px" data-t="show"></button>
+    <form class="find" id="aform"><input id="aq" type="search" maxlength="120"><button id="ab"></button></form>
+    <button id="pick" type="button"></button>
+    <div id="sug"></div>
+  </div>
+ </div>
+</header>
+
+<main class="w" id="results">
+ <section class="nearest" id="nearest" hidden aria-live="polite"></section>
+ <div class="filters" id="filters">
+  <div class="q"><label for="q" data-t="searchL"></label><input id="q" type="search" data-ph="ph"></div>
+  <div><label for="fg" data-t="gov"></label><select id="fg"></select></div>
+  <div><label for="fa" data-t="area"></label><select id="fa"></select></div>
+  <div><label for="fn" id="fnl"></label><select id="fn"></select></div>
+  <button id="locate" type="button"><svg class="i"><use href="#gps"/></svg><span data-t="locate"></span></button>
+  <button id="reset" type="button" data-t="reset"></button>
+ </div>
+   <div class="radius"><label for="rad" id="radl"></label><input id="rad" type="range" min="5" max="100" step="5" value="25"></div>
+<div class="chips" id="chips" role="group"></div>
+  <label class="follow"><input type="checkbox" id="follow" checked><span id="followL"></span></label>
+  <div class="count" id="count" role="status"></div>
+ <div class="tabs">
+  <button type="button" data-view="list" aria-pressed="true" data-t="tList"></button>
+  <button type="button" data-view="map" aria-pressed="false" data-t="tMap"></button>
+   <button type="button" class="both" data-view="both" aria-pressed="false"></button>
+ </div>
+ <div class="split" id="split" data-view="list">
+  <div class="list" id="list"></div>
+  <div class="mapbox"><div class="mapframe"><div id="map"></div><div id="map3d" hidden></div><button type="button" id="mapHome"></button><div class="modes" id="modes" role="group"><button type="button" data-mode="street" aria-pressed="true"></button><button type="button" data-mode="sat" aria-pressed="false"></button><button type="button" data-mode="3d" aria-pressed="false" hidden></button></div></div><div class="mapnote" data-t="mapnote"></div><div class="mapnote" id="modeNote" role="status"></div></div>
+ </div>
+</main>
+
+<div id="page" class="w" hidden></div>
+<nav class="w" id="govs" aria-label="المحافظات"><h2>كنائس الإخوة حسب المحافظة</h2><p><button type="button" class="link" data-gov="المنيا">المنيا (14)</button> | <button type="button" class="link" data-gov="أسيوط">أسيوط (10)</button> | <button type="button" class="link" data-gov="القاهرة">القاهرة (21)</button> | <button type="button" class="link" data-gov="سوهاج">سوهاج (6)</button> | <button type="button" class="link" data-gov="الجيزة">الجيزة (7)</button> | <button type="button" class="link" data-gov="الشرقية">الشرقية (3)</button> | <button type="button" class="link" data-gov="أسوان">أسوان (1)</button> | <button type="button" class="link" data-gov="الإسكندرية">الإسكندرية (1)</button> | <button type="button" class="link" data-gov="الإسماعيلية">الإسماعيلية (1)</button> | <button type="button" class="link" data-gov="البحر الأحمر">البحر الأحمر (1)</button> | <button type="button" class="link" data-gov="البحيرة">البحيرة (1)</button> | <button type="button" class="link" data-gov="السويس">السويس (1)</button> | <button type="button" class="link" data-gov="الغربية">الغربية (1)</button> | <button type="button" class="link" data-gov="القليوبية">القليوبية (5)</button> | <button type="button" class="link" data-gov="بني سويف">بني سويف (1)</button> | <button type="button" class="link" data-gov="جنوب سيناء">جنوب سيناء (1)</button></p></nav>
+<section class="w info" id="meet"></section>
+<section class="w info" id="about"></section>
+<footer><div class="w" data-t="foot"></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script>
+const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+const D={"churches":[{"id":"BR-001","n":"كنيسة الإخوة – تريومف","alt":"كنيسة الإخوة – مصر الجديدة (تريومف) | كنيسة الإخوة – مصر الجديدة / ميدان تريومف","g":"القاهرة","d":"مصر الجديدة","a":"67 شارع نخلة المطيعي، بالقرب من ميدان تريومف، النزهة، القاهرة","a2":"67 شارع نخلة المطيعي | 67 شارع نخلة المطيعي، النزهة، القاهرة","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+تريومف+مصر+الجديدة+مصر","lat":30.099,"lng":31.331,"x":false,"note":""},{"id":"BR-002","n":"كنيسة الإخوة – خلوصي","alt":"كنيسة الإخوة بخلوصي","g":"القاهرة","d":"شبرا","a":"10 شارع أحمد البراد، شبرا / الساحل، القاهرة","a2":"10 شارع أحمد البرد، شبرا | 10 شارع أحمد البرد، شبرا، القاهرة","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+خلوصي+شبرا+مصر","lat":30.08,"lng":31.245,"x":false,"note":"العنوان يحتاج تأكيدًا ميدانيًا."},{"id":"BR-003","n":"كنيسة الإخوة – حدائق القبة","alt":"","g":"القاهرة","d":"حدائق القبة","a":"2 حارة الإخوة، حدائق القبة","a2":"","p":["0224438957"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+حدائق+القبة+حدائق+القبة+مصر","lat":30.088,"lng":31.283,"x":false,"note":""},{"id":"BR-004","n":"كنيسة الإخوة – عين شمس","alt":"كنيسة الإخوة عين شمس","g":"القاهرة","d":"عين شمس","a":"13 شارع شرف الدين، عين شمس الشرقية، القاهرة","a2":"13 شارع شرف الدين، عين شمس الشرقية","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+عين+شمس+عين+شمس+مصر","lat":30.131,"lng":31.329,"x":false,"note":""},{"id":"BR-005","n":"كنيسة الإخوة – المطرية","alt":"","g":"القاهرة","d":"المطرية","a":"منطقة شجرة مريم، المطرية","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+المطرية+المطرية+مصر","lat":30.122,"lng":31.314,"x":false,"note":""},{"id":"BR-006","n":"كنيسة الإخوة – إسبيكو","alt":"كنيسة الإخوة بمدينة السلام – إسبيكو","g":"القاهرة","d":"السلام","a":"شارع فتحي أبو العلا، السلام أول، القاهرة","a2":"شارع فتحي أبو العلا، السلام أول","p":["01222528036"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+إسبيكو+السلام+مصر","lat":30.172,"lng":31.405,"x":false,"note":"رقما الهاتف في المصدر غير متطابقين؛ المعروض هو الرقم المكتمل."},{"id":"BR-007","n":"كنيسة الإخوة – إمبابة","alt":"كنيسة الإخوة بإمبابة","g":"الجيزة","d":"إمبابة","a":"حي المنيرة، إمبابة، الجيزة (رمز موقع الخرائط: 36M3+PRC)","a2":"المنيرة، إمبابة | المنيرة، إمبابة، الجيزة","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+إمبابة+إمبابة+مصر","lat":30.084312,"lng":31.204562,"x":true,"note":""},{"id":"BR-008","n":"كنيسة الإخوة – الجيزة","alt":"كنيسة الإخوة بالجيزة","g":"الجيزة","d":"ميدان الجيزة","a":"7 شارع الدري، متفرع من شارع محمود عزمي، ميدان الجيزة، الجيزة","a2":"7 شارع الدري، متفرع من شارع محمود عزمي، ميدان الجيزة","p":["01225354050"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الجيزة+ميدان+الجيزة+مصر","lat":30.013,"lng":31.209,"x":false,"note":"رقم الهاتف من سجل خرائط؛ يُفضّل التأكد."},{"id":"BR-009","n":"كنيسة الإخوة – كليوباترا","alt":"","g":"الإسكندرية","d":"كليوباترا","a":"6 شارع الفسطاط، كليوباترا","a2":"","p":["035465366"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+كليوباترا+كليوباترا+مصر","lat":31.228,"lng":29.952,"x":false,"note":""},{"id":"BR-010","n":"كنيسة الإخوة – أسيوط","alt":"كنيسة الإخوة بأسيوط","g":"أسيوط","d":"مركز الفتح","a":"الحمرا الثانية، مركز الفتح/مدينة أسيوط، محافظة أسيوط","a2":"الحمرا الثانية، مركز الفتح | الحمرا الثانية، مركز الفتح، أسيوط","p":["0882342028"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+أسيوط+مركز+الفتح+مصر","lat":27.2,"lng":31.23,"x":false,"note":"أحد المصادر كتب الرقم مسبوقًا بـ02 خطأً على الأرجح؛ يُفضّل التأكد."},{"id":"BR-011","n":"كنيسة الإخوة – باخوم","alt":"كنيسة الإخوة باخوم","g":"أسيوط","d":"ساحل سليم – باخوم","a":"قرية باخوم، مركز ساحل سليم، أسيوط","a2":"قرية باخوم، ساحل سليم","p":["01229645696"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+باخوم+ساحل+سليم+–+باخوم+مصر","lat":27.04,"lng":31.343,"x":false,"note":""},{"id":"BR-012","n":"كنيسة الإخوة – الشامية","alt":"كنيسة الإخوة – الشامية (قائمة أخرى) | كنيسة الإخوة – الشامية","g":"أسيوط","d":"ساحل سليم","a":"قرية الشامية، مركز ساحل سليم، أسيوط","a2":"قرية الشامية، ساحل سليم | الشامية، ساحل سليم","p":["01221987973"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الشامية+ساحل+سليم+مصر","lat":27.04,"lng":31.343,"x":false,"note":""},{"id":"BR-013","n":"كنيسة الإخوة – كيمان سعيد","alt":"","g":"أسيوط","d":"صدفا","a":"كيمان سعيد، مركز صدفا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+كيمان+سعيد+صدفا+مصر","lat":26.966,"lng":31.381,"x":false,"note":""},{"id":"BR-014","n":"كنيسة الإخوة – دير الجنادلة","alt":"كنيسة الإخوة – دير الجنادلة","g":"أسيوط","d":"الغنايم","a":"قرية دير الجنادلة، مركز الغنايم، محافظة أسيوط","a2":"دير الجنادلة، مركز الغنايم | قرية دير الجنادلة، مركز الغنايم، أسيوط","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+دير+الجنادلة+الغنايم+مصر","lat":26.878,"lng":31.317,"x":false,"note":""},{"id":"BR-015","n":"كنيسة الإخوة – الشناينة","alt":"","g":"أسيوط","d":"أبو تيج","a":"قرية الشناينة، مركز أبو تيج","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الشناينة+أبو+تيج+مصر","lat":27.044,"lng":31.319,"x":false,"note":""},{"id":"BR-016","n":"كنيسة الإخوة – نزلة بدوي","alt":"","g":"أسيوط","d":"ديروط","a":"قرية نزلة بدوي، مركز ديروط، محافظة أسيوط","a2":"نزلة بدوي، مركز ديروط | نزلة بدوي، مركز ديروط، أسيوط","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+نزلة+بدوي+ديروط+مصر","lat":27.556,"lng":30.808,"x":false,"note":""},{"id":"BR-018","n":"كنيسة الإخوة – النخيلة","alt":"","g":"أسيوط","d":"النخيلة","a":"قرية النخيلة، أسيوط","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+النخيلة+النخيلة+مصر","lat":27.02,"lng":31.3,"x":false,"note":""},{"id":"BR-019","n":"كنيسة الإخوة – الدوير","alt":"كنيسة الإخوة – الدوير | كنيسة الإخوة – الدوير / صدفا","g":"أسيوط","d":"صدفا","a":"قرية الدوير، مركز صدفا، محافظة أسيوط","a2":"قرية الدوير، مركز صدفا | قرية الدوير، مركز صدفا، أسيوط","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الدوير+صدفا+مصر","lat":26.966,"lng":31.381,"x":false,"note":""},{"id":"BR-020","n":"كنيسة الإخوة – المنيا","alt":"","g":"المنيا","d":"المنيا","a":"مدينة المنيا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+المنيا+المنيا+مصر","lat":28.099,"lng":30.75,"x":false,"note":""},{"id":"BR-021","n":"كنيسة الإخوة – دير البرشا","alt":"","g":"المنيا","d":"ملوي – دير البرشا","a":"قرية دير البرشا، مركز ملوي، محافظة المنيا","a2":"قرية دير البرشا، مركز ملوي","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+دير+البرشا+ملوي+–+دير+البرشا+مصر","lat":27.731,"lng":30.842,"x":false,"note":"أحد المصادر يصف السجل بأنه «استراحة كنيسة الإخوة»؛ وجود الكنيسة يحتاج تحققًا."},{"id":"BR-022","n":"كنيسة الإخوة – منهري","alt":"","g":"المنيا","d":"ملوي","a":"قرية منهري، المنيا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+منهري+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-023","n":"كنيسة الإخوة – ريدة","alt":"","g":"المنيا","d":"ملوي","a":"قرية ريدة، المنيا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+ريدة+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-024","n":"كنيسة الإخوة – كفر لبس","alt":"","g":"المنيا","d":"ملوي","a":"قرية كفر لبس، المنيا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+كفر+لبس+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-025","n":"كنيسة الإخوة – عزبة تادرس","alt":"","g":"المنيا","d":"ملوي","a":"عزبة تادرس، المنيا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+عزبة+تادرس+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-026","n":"كنيسة الإخوة – سلاقوس","alt":"","g":"المنيا","d":"ملوي","a":"قرية سلاقوس، المنيا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+سلاقوس+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-027","n":"كنيسة الإخوة – بني غنى","alt":"","g":"المنيا","d":"ملوي","a":"قرية بني غنى، المنيا","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+بني+غنى+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-029","n":"كنيسة الإخوة – تندة","alt":"","g":"المنيا","d":"ملوي","a":"قرية تندة، مركز ملوي","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+تندة+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-030","n":"كنيسة الإخوة – نواي","alt":"","g":"المنيا","d":"ملوي","a":"قرية نواي، مركز ملوي","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+نواي+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-031","n":"كنيسة الإخوة – الملكية","alt":"","g":"المنيا","d":"ملوي","a":"منطقة الملكية، ملوي","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الملكية+ملوي+مصر","lat":27.731,"lng":30.842,"x":false,"note":""},{"id":"BR-033","n":"كنيسة الإخوة – القاوية","alt":"","g":"سوهاج","d":"طما","a":"قرية القاوية، مركز طما","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+القاوية+طما+مصر","lat":26.912,"lng":31.427,"x":false,"note":""},{"id":"BR-034","n":"كنيسة الإخوة – الزوك الشرقية","alt":"","g":"سوهاج","d":"طما","a":"قرية الزوك الشرقية، سوهاج","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الزوك+الشرقية+طما+مصر","lat":26.912,"lng":31.427,"x":false,"note":""},{"id":"BR-035","n":"كنيسة الإخوة – الكوامل","alt":"","g":"سوهاج","d":"سوهاج","a":"منطقة الكوامل، سوهاج","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الكوامل+سوهاج+مصر","lat":26.557,"lng":31.695,"x":false,"note":""},{"id":"BR-036","n":"كنيسة الإخوة – نجع تمام","alt":"","g":"سوهاج","d":"سوهاج","a":"نجع تمام، سوهاج","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+نجع+تمام+سوهاج+مصر","lat":26.557,"lng":31.695,"x":false,"note":""},{"id":"BR-037","n":"كنيسة الإخوة – الحديقة","alt":"","g":"سوهاج","d":"طما","a":"منطقة الحديقة، طما","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الحديقة+طما+مصر","lat":26.912,"lng":31.427,"x":false,"note":""},{"id":"BR-038","n":"كنيسة الإخوة – أسوان","alt":"","g":"أسوان","d":"أسوان","a":"شارع البركة، الشياخة الثالثة، أسوان","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+أسوان+أسوان+مصر","lat":24.089,"lng":32.899,"x":false,"note":""},{"id":"BR-039","n":"كنيسة الإخوة – شرم الشيخ","alt":"كنيسة الإخوة بشرم الشيخ","g":"جنوب سيناء","d":"شرم الشيخ","a":"بجوار/منطقة المعهد الديني، قسم شرم الشيخ، جنوب سيناء","a2":"منطقة المعهد الديني، شرم الشيخ | منطقة المعهد الديني، شرم الشيخ، جنوب سيناء","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+شرم+الشيخ+شرم+الشيخ+مصر","lat":27.916,"lng":34.33,"x":false,"note":"العنوان يحتاج تدقيقًا قبل الزيارة."},{"id":"BR-040","n":"كنيسة الإخوة – الغردقة","alt":"","g":"البحر الأحمر","d":"الغردقة","a":"الغردقة، البحر الأحمر","a2":"","p":["01224968945"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الغردقة+الغردقة+مصر","lat":27.258,"lng":33.812,"x":false,"note":""},{"id":"BR-041","n":"كنيسة الإخوة – فاقوس","alt":"","g":"الشرقية","d":"فاقوس","a":"مركز فاقوس، الشرقية","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+فاقوس+فاقوس+مصر","lat":30.728,"lng":31.797,"x":false,"note":""},{"id":"BR-042","n":"كنيسة الإخوة – كفر صقر","alt":"","g":"الشرقية","d":"كفر صقر","a":"مركز كفر صقر، الشرقية","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+كفر+صقر+كفر+صقر+مصر","lat":30.793,"lng":31.627,"x":false,"note":""},{"id":"BR-043","n":"كنيسة الإخوة – المحلة الكبرى","alt":"","g":"الغربية","d":"المحلة الكبرى","a":"المحلة الكبرى، الغربية","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+المحلة+الكبرى+المحلة+الكبرى+مصر","lat":30.97,"lng":31.166,"x":false,"note":""},{"id":"BR-044","n":"كنيسة الإخوة – شبرا الخيمة","alt":"","g":"القليوبية","d":"شبرا الخيمة","a":"شبرا الخيمة، القليوبية","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+شبرا+الخيمة+شبرا+الخيمة+مصر","lat":30.129,"lng":31.242,"x":false,"note":""},{"id":"BR-045","n":"كنيسة الإخوة – المرج الجديدة","alt":"","g":"القاهرة","d":"المرج","a":"المرج الجديدة، القاهرة","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+المرج+الجديدة+المرج+مصر","lat":30.155,"lng":31.336,"x":false,"note":""},{"id":"BR-046","n":"كنيسة الإخوة – حدائق كفر الدوار","alt":"","g":"البحيرة","d":"كفر الدوار","a":"حدائق كفر الدوار، البحيرة","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+حدائق+كفر+الدوار+كفر+الدوار+مصر","lat":31.134,"lng":30.13,"x":false,"note":""},{"id":"BR-047","n":"كنيسة الإخوة – السويس","alt":"","g":"السويس","d":"السويس","a":"مدينة السويس","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+السويس+السويس+مصر","lat":29.967,"lng":32.55,"x":false,"note":""},{"id":"BR-048","n":"كنيسة الإخوة – قرية هور","alt":"كنيسة الإخوة – قصر هور / ملوي","g":"المنيا","d":"ملوي – قرية هور","a":"قرية/منطقة قصر هور، مركز ملوي، محافظة المنيا","a2":"قصر هور/قرية هور، مركز ملوي، المنيا","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+قرية+هور+ملوي+–+قرية+هور+مصر","lat":27.731,"lng":30.842,"x":false,"note":"رقم المبنى يحتاج تدقيقًا."},{"id":"BR-049","n":"كنيسة الإخوة – نزلة حرز","alt":"","g":"المنيا","d":"أبو قرقاص – نزلة حرز","a":"نزلة حرز، مركز أبو قرقاص، المنيا","a2":"","p":["01208919992"],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+نزلة+حرز+أبو+قرقاص+–+نزلة+حرز+مصر","lat":27.931,"lng":30.837,"x":false,"note":"قد توجد قرية بالاسم نفسه مذكورة تحت مركز ملوي (قيد المراجعة)."},{"id":"BR-050","n":"كنيسة الإخوة – إتليدم (نزلة رومان)","alt":"كنيسة الإخوة – نزلة جريس / نزلة رومان","g":"المنيا","d":"أبو قرقاص – إتليدم / نزلة رومان","a":"نطاق قرية أتليدم/نزلة جريس، مركز أبو قرقاص، محافظة المنيا","a2":"إتليدم، مركز أبو قرقاص، المنيا","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+إتليدم+(نزلة+رومان)+أبو+قرقاص+–+إتليدم+/+نزلة+رومان+مصر","lat":27.931,"lng":30.837,"x":false,"note":"الاسم متداول بأكثر من صيغة (نزلة رومان / نزلة جريس)."},{"id":"BR-051","n":"كنيسة الإخوة – فزارة","alt":"كنيسة الإخوة – فزارة / القوصية","g":"أسيوط","d":"القوصية – فزارة","a":"قرية فزارة، مركز القوصية، محافظة أسيوط","a2":"قرية فزارة، مركز القوصية، أسيوط","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+فزارة+القوصية+–+فزارة+مصر","lat":27.44,"lng":30.819,"x":false,"note":""},{"id":"BR-052","n":"كنيسة الإخوة – الخولي","alt":"","g":"سوهاج","d":"سوهاج – الخولي","a":"منطقة الخولي، قسم أول سوهاج","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+–+الخولي+سوهاج+–+الخولي+مصر","lat":26.557,"lng":31.695,"x":false,"note":""},{"id":"BR-053","n":"كنيسة الإخوة بالإسماعيلية","alt":"","g":"الإسماعيلية","d":"قسم أول الإسماعيلية","a":"74 شارع الإسكندرية، قسم أول الإسماعيلية، الإسماعيلية","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=كنيسة+الإخوة+بالإسماعيلية+قسم+أول+الإسماعيلية+مصر","lat":30.596,"lng":32.272,"x":false,"note":""},{"id":"BR-054","n":"كنيسة الإخوة – إنجي هانم","alt":"كنيسة الإخوة – بانجي هانم / شبرا","g":"القاهرة","d":"شبرا","a":"3 شارع إنجي هانم، شبرا، القاهرة","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=3+Engi+Hanm+Brethren+Church+Cairo","lat":30.08,"lng":31.245,"x":false,"note":""},{"id":"BR-055","n":"كنيسة الإخوة – بني سويف الجديدة","alt":"","g":"بني سويف","d":"بني سويف الجديدة","a":"خلف كنيسة مارمينا، البياض/بني سويف الجديدة، محافظة بني سويف","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=Brethren+Church+New+Beni+Suef","lat":29.05,"lng":31.13,"x":false,"note":"العنوان إرشادي."},{"id":"BR-056","n":"كنيسة الإخوة – حدائق شبرا","alt":"","g":"القاهرة","d":"الساحل","a":"9 شارع محمد هواري، منطقة الشريف، حي الساحل، القاهرة","a2":"","p":[],"m":"https://www.google.com/maps/search/?api=1&query=9+Mohammed+Hawari+Hadayek+Shoubra+Cairo","lat":30.1,"lng":31.246,"x":false,"note":""},{"id":"BR-101","n":"كنيسة الإخوة – حلوان","alt":"","g":"القاهرة","d":"حلوان","a":"حلوان، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-102","n":"كنيسة الإخوة – المعادي","alt":"","g":"القاهرة","d":"المعادي","a":"المعادي، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-103","n":"كنيسة الإخوة – خيرالله","alt":"","g":"القاهرة","d":"مصر القديمة – خيرالله","a":"خيرالله، مصر القديمة، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-104","n":"كنيسة الإخوة – أبو الفرج شبرا","alt":"","g":"القاهرة","d":"شبرا – أبو الفرج","a":"أبو الفرج، شبرا، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-105","n":"كنيسة الإخوة – الوراق","alt":"","g":"الجيزة","d":"الوراق","a":"الوراق، الجيزة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-106","n":"كنيسة الإخوة – العمرانية","alt":"","g":"الجيزة","d":"العمرانية","a":"العمرانية، الجيزة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-107","n":"كنيسة الإخوة – الهرم","alt":"","g":"الجيزة","d":"الهرم","a":"الهرم، الجيزة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-108","n":"كنيسة الإخوة – شبرا الخيمة 1 (البنزينة)","alt":"","g":"القليوبية","d":"شبرا الخيمة – بيجام","a":"بيجام، شبرا الخيمة 1، القليوبية","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-109","n":"كنيسة الإخوة – شبرا الخيمة 2 (أم بيومي)","alt":"","g":"القليوبية","d":"شبرا الخيمة – أم بيومي","a":"أم بيومي، شبرا الخيمة 2، القليوبية","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-110","n":"كنيسة الإخوة – القناطر الخيرية","alt":"","g":"القليوبية","d":"القناطر الخيرية","a":"القناطر الخيرية، القليوبية","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-111","n":"كنيسة الإخوة – مدينة الرحاب (التجمع)","alt":"","g":"القاهرة","d":"القاهرة الجديدة – مدينة الرحاب","a":"مدينة الرحاب، القاهرة الجديدة، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-112","n":"كنيسة الإخوة – الكيلو 4.5 (عزبة الهجانة)","alt":"","g":"القاهرة","d":"مدينة نصر – عزبة الهجانة","a":"الكيلو 4.5، عزبة الهجانة، مدينة نصر، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-113","n":"كنيسة الإخوة – النزهة 2 (أبو رجيلة)","alt":"","g":"القاهرة","d":"النزهة – أبو رجيلة","a":"أبو رجيلة، النزهة، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-114","n":"كنيسة الإخوة – الشرابية","alt":"","g":"القاهرة","d":"الشرابية","a":"الشرابية، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-115","n":"كنيسة الإخوة – دير الملاك","alt":"","g":"القاهرة","d":"دير الملاك","a":"منطقة دير الملاك، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-116","n":"كنيسة الإخوة – عزبة النخل","alt":"","g":"القاهرة","d":"عزبة النخل","a":"عزبة النخل، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-117","n":"كنيسة الإخوة – المؤسسة (الزكاة)","alt":"","g":"القاهرة","d":"المؤسسة – الزكاة","a":"المؤسسة، الزكاة، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-118","n":"كنيسة الإخوة – مدينة العبور","alt":"","g":"القليوبية","d":"مدينة العبور","a":"مدينة العبور، القليوبية","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-119","n":"كنيسة الإخوة – مدينة بدر","alt":"","g":"القاهرة","d":"مدينة بدر","a":"مدينة بدر، القاهرة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-120","n":"كنيسة الإخوة – العاشر من رمضان","alt":"","g":"الشرقية","d":"العاشر من رمضان","a":"مدينة العاشر من رمضان، الشرقية","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-121","n":"كنيسة الإخوة – مدينة 6 أكتوبر","alt":"","g":"الجيزة","d":"مدينة 6 أكتوبر","a":"مدينة 6 أكتوبر، الجيزة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""},{"id":"BR-122","n":"كنيسة الإخوة – لعبة ببشتيل","alt":"","g":"الجيزة","d":"ببشتيل","a":"ببشتيل، الجيزة","a2":"","p":[],"m":"","lat":null,"lng":null,"x":false,"note":""}],"areas":{"القاهرة":{"وسط القاهرة":[30.047,31.24],"مصر الجديدة":[30.099,31.331],"شبرا":[30.08,31.245],"الساحل":[30.1,31.246],"حدائق القبة":[30.088,31.283],"عين شمس":[30.131,31.329],"المطرية":[30.122,31.314],"السلام":[30.172,31.405],"المرج":[30.155,31.336]},"الجيزة":{"إمبابة":[30.076,31.209],"ميدان الجيزة":[30.013,31.209]},"القليوبية":{"شبرا الخيمة":[30.129,31.242],"بنها":[30.466,31.185]},"الإسكندرية":{"كليوباترا":[31.228,29.952],"وسط الإسكندرية":[31.2,29.919]},"البحيرة":{"دمنهور":[31.034,30.468],"كفر الدوار":[31.134,30.13]},"أسيوط":{"أسيوط":[27.181,31.184],"مركز الفتح":[27.2,31.23],"ساحل سليم":[27.04,31.343],"صدفا":[26.966,31.381],"الغنايم":[26.878,31.317],"أبو تيج":[27.044,31.319],"ديروط":[27.556,30.808],"القوصية":[27.44,30.819],"النخيلة":[27.02,31.3]},"المنيا":{"المنيا":[28.099,30.75],"أبو قرقاص":[27.931,30.837],"ملوي":[27.731,30.842]},"سوهاج":{"سوهاج":[26.557,31.695],"طما":[26.912,31.427]},"أسوان":{"أسوان":[24.089,32.899]},"جنوب سيناء":{"شرم الشيخ":[27.916,34.33],"الطور":[28.241,33.622]},"البحر الأحمر":{"الغردقة":[27.258,33.812]},"الشرقية":{"الزقازيق":[30.588,31.502],"فاقوس":[30.728,31.797],"كفر صقر":[30.793,31.627]},"الغربية":{"طنطا":[30.787,31.001],"المحلة الكبرى":[30.97,31.166]},"السويس":{"السويس":[29.967,32.55]},"الإسماعيلية":{"الإسماعيلية":[30.596,32.272]},"بني سويف":{"بني سويف":[29.074,31.098],"بني سويف الجديدة":[29.05,31.13]},"المنوفية":{"شبين الكوم":[30.553,31.012]},"الدقهلية":{"المنصورة":[31.041,31.379]},"كفر الشيخ":{"كفر الشيخ":[31.111,30.939]},"دمياط":{"دمياط":[31.416,31.813]},"بورسعيد":{"بورسعيد":[31.265,32.302]},"الفيوم":{"الفيوم":[29.309,30.843]},"قنا":{"قنا":[26.164,32.727]},"الأقصر":{"الأقصر":[25.687,32.64]},"الوادي الجديد":{"الخارجة":[25.451,30.546]},"مطروح":{"مرسى مطروح":[31.354,27.237]},"شمال سيناء":{"العريش":[31.132,33.803]}}};
+
+/* ---------- English names (addresses stay in Arabic) ---------- */
+const PLACE={"القاهرة":"Cairo","الجيزة":"Giza","القليوبية":"Qalyubia","الإسكندرية":"Alexandria","البحيرة":"Beheira","أسيوط":"Assiut","المنيا":"Minya","سوهاج":"Sohag","أسوان":"Aswan","جنوب سيناء":"South Sinai","البحر الأحمر":"Red Sea","الشرقية":"Sharqia","الغربية":"Gharbia","السويس":"Suez","الإسماعيلية":"Ismailia","بني سويف":"Beni Suef","المنوفية":"Monufia","الدقهلية":"Dakahlia","كفر الشيخ":"Kafr El Sheikh","دمياط":"Damietta","بورسعيد":"Port Said","الفيوم":"Faiyum","قنا":"Qena","الأقصر":"Luxor","الوادي الجديد":"New Valley","مطروح":"Matrouh","شمال سيناء":"North Sinai",
+"وسط القاهرة":"Downtown Cairo","مصر الجديدة":"Heliopolis","شبرا":"Shubra","الساحل":"El Sahel","حدائق القبة":"Hadayek El Kobba","عين شمس":"Ain Shams","المطرية":"El Matareya","السلام":"El Salam","المرج":"El Marg","إمبابة":"Imbaba","ميدان الجيزة":"Giza Square","شبرا الخيمة":"Shubra El Kheima","بنها":"Banha","كليوباترا":"Cleopatra","وسط الإسكندرية":"Central Alexandria","دمنهور":"Damanhour","كفر الدوار":"Kafr El Dawar","مركز الفتح":"El Fath","ساحل سليم":"Sahel Selim","صدفا":"Sidfa","الغنايم":"El Ghanayem","أبو تيج":"Abu Tig","ديروط":"Dairut","القوصية":"El Qusiya","النخيلة":"El Nakhila","أبو قرقاص":"Abu Qurqas","ملوي":"Mallawi","طما":"Tima","شرم الشيخ":"Sharm El Sheikh","الطور":"El Tor","الغردقة":"Hurghada","الزقازيق":"Zagazig","فاقوس":"Faqous","كفر صقر":"Kafr Saqr","طنطا":"Tanta","المحلة الكبرى":"El Mahalla El Kubra","شبين الكوم":"Shibin El Kom","المنصورة":"Mansoura","الخارجة":"Kharga","مرسى مطروح":"Marsa Matrouh","العريش":"Arish","بني سويف الجديدة":"New Beni Suef",
+"دير البرشا":"Deir El Bersha","باخوم":"Bakhum","قرية هور":"Hur village","نزلة حرز":"Nazlet Herz","إتليدم / نزلة رومان":"Itlidim / Nazlet Roman","فزارة":"Fazara","الخولي":"El Khouly","قسم أول الإسماعيلية":"Ismailia 1st District","الوراق":"El Warraq","العمرانية":"El Omraneya","الهرم":"Haram","حلوان":"Helwan","المعادي":"Maadi","مصر القديمة":"Old Cairo","خيرالله":"Khairallah","أبو الفرج":"Abu El Farag","بيجام":"Bigam","أم بيومي":"Om Bayoumi","القناطر الخيرية":"El Qanater El Khayreya","القاهرة الجديدة":"New Cairo","مدينة الرحاب":"El Rehab City","مدينة نصر":"Nasr City","عزبة الهجانة":"Ezbet El Haggana","النزهة":"El Nozha","أبو رجيلة":"Abu Regeila","الشرابية":"El Sharabiya","دير الملاك":"Deir El Malak","عزبة النخل":"Ezbet El Nakhl","المؤسسة":"El Moassasa","الزكاة":"El Zakah","مدينة العبور":"Obour City","مدينة بدر":"Badr City","العاشر من رمضان":"10th of Ramadan","مدينة 6 أكتوبر":"6th of October City","ببشتيل":"Bashtil"};
+const EN_NAME={"001":"Triumph","002":"Kholousy","003":"Hadayek El Kobba","004":"Ain Shams","005":"El Matareya","006":"Espico","007":"Imbaba","008":"Giza","009":"Cleopatra","010":"Assiut","011":"Bakhum","012":"El Shamiya","013":"Kiman Said","014":"Deir El Ganadla","015":"El Shanayna","016":"Nazlet Badawi","018":"El Nakhila","019":"El Diwer","020":"Minya","021":"Deir El Bersha","022":"Menhary","023":"Rida","024":"Kafr Labs","025":"Ezbet Tadros","026":"Salaqus","027":"Beni Ghany","029":"Tanda","030":"Nawwai","031":"El Malakiya","033":"El Qawya","034":"East El Zouk","035":"El Kawamel","036":"Nagaa Tammam","037":"El Hadiqa","038":"Aswan","039":"Sharm El Sheikh","040":"Hurghada","041":"Faqous","042":"Kafr Saqr","043":"El Mahalla El Kubra","044":"Shubra El Kheima","045":"New El Marg","046":"Hadayek Kafr El Dawar","047":"Suez","048":"Hur village","049":"Nazlet Herz","050":"Itlidim (Nazlet Roman)","051":"Fazara","052":"El Khouly","053":"Ismailia","054":"Engy Hanem","055":"New Beni Suef","056":"Hadayek Shubra","101":"Helwan","102":"Maadi","103":"Khairallah","104":"Abu El Farag, Shubra","105":"El Warraq","106":"El Omraneya","107":"Haram","108":"Shubra El Kheima 1 (El Banzina)","109":"Shubra El Kheima 2 (Om Bayoumi)","110":"El Qanater El Khayreya","111":"El Rehab City (Tagammoa)","112":"Kilo 4.5 (Ezbet El Haggana)","113":"El Nozha 2 (Abu Regeila)","114":"El Sharabiya","115":"Deir El Malak","116":"Ezbet El Nakhl","117":"El Moassasa (El Zakah)","118":"Obour City","119":"Badr City","120":"10th of Ramadan","121":"6th of October City","122":"Loabet Bashtil"};
+const EN_NOTE={"002":"The address needs on-site confirmation.","006":"The two phone numbers in the source differ; the complete one is shown.","008":"Phone number comes from a map listing; please verify.","010":"One source wrote this number with a 02 prefix, probably by mistake; please verify.","021":"One source calls this a Brethren retreat house; that there is a church here needs verification.","039":"Check the address carefully before visiting.","048":"The building number needs checking.","049":"A village with the same name may be listed under Mallawi (under review).","050":"The name appears in more than one form (Nazlet Roman / Nazlet Gerges).","055":"The address is a landmark-based description."};
+
+const T={ar:{title:"بيتك الروحي أقرب إليك",sub:"اكتشف كنائس الإخوة واجتماعاتها في مختلف أنحاء مصر",cta:"استخدم موقعي الحالي",search:"بحث",searchL:"بحث بالمحافظة أو المنطقة أو المدينة أو الاسم",ph:"مثال: شبرا، ملوي، أسيوط",manual:"أو اختر منطقتك يدويًا",show:"اعرض الأقرب",gov:"المحافظة",area:"المنطقة / المركز",pickG:"اختر المحافظة",pickA:"اختر المحافظة أولًا",allG:"كل المحافظات",locate:"حدد موقعي",reset:"مسح",tList:"القائمة",tMap:"الخريطة",
+mapnote:"أغلب المواقع على الخريطة تقريبية على مستوى المنطقة أو المركز. الرقم داخل الدائرة هو عدد الكنائس في نفس النقطة.",foot:"هذا حصر أولي يحتاج إلى تحقق، فتأكد من العنوان والموعد قبل الزيارة. المسافة المعروضة في خط مستقيم، وزمن القيادة تقديري من خدمة OSRM العامة دون حساب الزحام. عند طلب زمن الوصول يُرسل موقعك التقريبي إلى هذه الخدمة، ولا يحفظه هذا الموقع.",
+locating:"جارٍ تحديد موقعك…",denied:"رُفضت صلاحية الموقع، ولن نخمّن مكانك. أدخل منطقتك يدويًا بالأسفل، أو فعّل الإذن من إعدادات المتصفح ثم أعد المحاولة.",slow:"استغرق تحديد الموقع وقتًا طويلًا. أعد المحاولة أو أدخل منطقتك يدويًا.",tapMap:"اضغط على مكانك في الخريطة.",nogps:"تعذّر تحديد موقعك. اختر منطقتك يدويًا.",outside:"يبدو أنك خارج مصر؛ المسافات محسوبة من موقعك الحالي.",sorted:"مرتبة من الأقرب إلى {0}",you:"موقعك الحالي",youMap:"أنت هنا",count:"{0} من {1} كنيسة",nearest:"أقرب كنيسة إليك",nearestTo:"أقرب كنيسة إلى {0}",same:"كنائس أخرى بنفس الموقع التقريبي: {0}. راجع العناوين في القائمة.",km:"كم",approx:"تقريبًا",inArea:"في منطقتك",lt1:"أقل من 1",drive:"بالسيارة: حوالي {0} · {1} كم بالطريق",driveA:"بالسيارة إلى المنطقة: حوالي {0} · {1} كم بالطريق",min:"{0} دقيقة",hr:"{0} س {1} د",loadingR:"جارٍ حساب زمن الوصول…",noR:"زمن الوصول غير متاح الآن.",details:"التفاصيل",dir:"الاتجاهات",find:"ابحث على خرائط Google",call:"اتصال",copy:"نسخ البيانات",copied:"تم النسخ",copyFail:"تعذّر النسخ",close:"إغلاق",onmap:"عرض على الخريطة",name:"الاسم",addr:"العنوان",phone:"الهاتف",place:"المحافظة والمنطقة",dist:"المسافة",alt:"صيغ أخرى للاسم أو العنوان",na:"غير متوفر",apx:"الموقع على الخريطة تقريبي، لذلك المسافة والزمن تقديريان.",
+none:"لا توجد نتائج. جرّب كلمة أقصر أو امسح البحث.",noneNear:"لا توجد كنيسة مسجلة باسم هذا المكان.",nearPlace:"اعرض أقرب الكنائس إلى {0}",noMap:"تعذّر تحميل الخريطة. تأكد من اتصال الإنترنت.",here:"عدد الكنائس في هذا الموقع: {0}"},
+en:{title:"Your spiritual home is closer to you",sub:"Discover Brethren churches and their meetings across Egypt",cta:"Find my nearest church",search:"Search",searchL:"Search by governorate, area, city or name",ph:"e.g. Shubra, Mallawi, Assiut",manual:"Or choose your area manually",show:"Show nearest",gov:"Governorate",area:"Area / district",pickG:"Choose governorate",pickA:"Choose governorate first",allG:"All governorates",locate:"Locate me",reset:"Clear",tList:"List",tMap:"Map",
+mapnote:"Most map positions are approximate (area or district level). A number in a circle is how many churches share that point.",foot:"This is a preliminary listing that still needs verification, so confirm the address and meeting times before you visit. Distances are straight-line. Driving times are estimates from the public OSRM service and ignore traffic. To get driving times your approximate location is sent to that service; this site does not store it. Addresses are shown in Arabic.",
+locating:"Finding your location…",denied:"Location permission was denied, and we will not guess where you are. Enter your area below, or allow location in your browser settings and try again.",slow:"Locating took too long. Try again or enter your area manually.",tapMap:"Tap your location on the map.",nogps:"Could not get your location. Choose your area manually.",outside:"You seem to be outside Egypt; distances are measured from where you are.",sorted:"Sorted by distance from {0}",you:"your location",youMap:"You are here",count:"{0} of {1} churches",nearest:"Your nearest church",nearestTo:"Nearest church to {0}",same:"Other churches at the same approximate point: {0}. Check the addresses in the list.",km:"km",approx:"approx.",inArea:"In your area",lt1:"<1",drive:"By car: about {0} · {1} km by road",driveA:"By car to the area: about {0} · {1} km by road",min:"{0} min",hr:"{0} h {1} min",loadingR:"Calculating travel time…",noR:"Travel time is unavailable right now.",details:"Details",dir:"Directions",find:"Search Google Maps",call:"Call",copy:"Copy details",copied:"Copied",copyFail:"Could not copy",close:"Close",onmap:"Show on map",name:"Name",addr:"Address",phone:"Phone",place:"Governorate and area",dist:"Distance",alt:"Other spellings of the name or address",na:"Not available",apx:"The map position is approximate, so distance and time are estimates.",
+none:"No results. Try a shorter word or clear the search.",noneNear:"No church is listed under this place.",nearPlace:"Show churches nearest to {0}",noMap:"The map could not load. Check your internet connection.",here:"Churches at this point: {0}"}};
+
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=e=>{e.stopPropagation();fn(b)};return b};
+let lang='ar';try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){}
+const t=(k,...a)=>(T[lang][k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const tr=(ar,en)=>lang==='en'?en:ar;
+const pl=s=>lang==='en'?(PLACE[s]||s):s;
+const area=d=>d.split(' – ').map(pl).join(' – ');
+const num=c=>c.id.slice(3);
+const areaOnly=c=>!/(^|[\s،])(ش\.|شارع|حارة|ميدان|طريق|عمارة|برج)\s/.test(c.a||'');
+const hasPlace=c=>c.lat!=null||!areaOnly(c);
+const locStatus=c=>areaOnly(c)?tr('منطقة فقط','Area only'):tr('عنوان تفصيلي','Detailed address')+(/العنوان|رقم المبنى/.test(c.note||'')?tr(' (غير مؤكد)',' (unconfirmed)'):'');
+const areaKey=c=>c.g+'|'+c.d.split(' – ')[0];
+const cname=c=>lang==='en'?(EN_NAME[num(c)]?'Brethren Church – '+EN_NAME[num(c)]:c.n):c.n;
+const cnote=c=>lang==='en'?(EN_NOTE[num(c)]??c.note):c.note;
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const hayOf=c=>[c.id,norm([c.n,c.alt,c.a,c.a2,c.g,c.d,PLACE[c.g],...c.d.split(' – ').map(x=>PLACE[x]),EN_NAME[num(c)]].join(' '))];
+let hay=new Map(D.churches.map(hayOf));
+const places=Object.entries(D.areas).flatMap(([g,as])=>Object.entries(as).map(([a,xy])=>({g,a,xy})));
+
+/* me = {xy, gps, place} */
+let me=null,routes=new Map(),routeState='',routeRun=0,shown=[],selected=null;
+const meLabel=()=>me.gps?t('you'):me.label||pl(me.place[1])+(lang==='en'?', ':'، ')+pl(me.place[0]);
+const radius=()=>+$('rad').value;
+/* road figure to an area centre is an estimate, never an arrival time to the building */
+const approxNote=()=>tr('تقديري إلى مركز المنطقة: ','Estimate to the area centre: ');
+const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const key=c=>c.lat+','+c.lng;
+const dist=c=>me&&c.lat!=null?km(me.xy,[c.lat,c.lng]):null;
+/* an approximate point closer than this says nothing useful about distance */
+const inArea=(c,d)=>!c.x&&d<3;
+const fmtKm=d=>d<1?t('lt1'):d<10?d.toFixed(1):String(Math.round(d));
+const distText=(c,d)=>inArea(c,d)?t('inArea'):(c.x?'':'≈ ')+fmtKm(d)+' '+t('km');
+const fmtTime=s=>{const m=Math.max(1,Math.round(s/60));return m<60?t('min',m):t('hr',Math.floor(m/60),m%60)};
+function etaText(c){const r=routes.get(key(c));if(!r||inArea(c,dist(c)))return '';return(c.x?'':approxNote())+t(c.x?'drive':'driveA',fmtTime(r.s),fmtKm(r.m/1000))}
+function etaNode(c){const s=etaText(c);if(!s)return null;const e=el('div',null,'eta');e.innerHTML='<svg class="i"><use href="#car"/></svg>';e.append(el('span',s));return e}
+
+/* ---------- road times (OSRM public server) ---------- */
+async function loadRoutes(){
+ const run=++routeRun,from=me.xy;routes=new Map();
+ if(km(from,[26.8,30.8])>900){routeState='';return}
+ routeState='loading';
+ const pts=[...new Map(D.churches.filter(c=>c.lat!=null).map(c=>[key(c),[c.lat,c.lng]])).entries()].filter(p=>km(from,p[1])<=100).sort((a,b)=>km(from,a[1])-km(from,b[1])).slice(0,90);
+  if(!pts.length){routeState='';return}
+ const coords=[from,...pts.map(p=>p[1])].map(p=>p[1].toFixed(4)+','+p[0].toFixed(4)).join(';');
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
+ try{
+  const res=await fetch('https://router.project-osrm.org/table/v1/driving/'+coords+'?sources=0&annotations=duration,distance',{signal:ctl.signal});
+  const j=await res.json();if(j.code!=='Ok')throw new Error(j.code);
+  if(run!==routeRun)return;
+  pts.forEach(([k],i)=>{const s=j.durations[0][i+1],m=j.distances?.[0][i+1];if(s!=null&&m!=null)routes.set(k,{s,m})});
+  routeState='';
+ }catch(e){if(run!==routeRun)return;routeState='failed'}
+ finally{clearTimeout(timer)}
+ render(false);
+ if(current())showPage();
+}
+
+function skel(){const d=el('div',null,'skel');d.setAttribute('aria-hidden','true');return d}
+function routeNote(){const d=el('div',t(routeState==='loading'?'loadingR':'noR'),'meta');if(routeState==='loading')d.append(skel());return d}
+/* ---------- location ---------- */
+let gmsgKey='';
+const say=k=>{gmsgKey=k;$('gmsg').textContent=k?t(k):''};
+let locRun=0,picking=false;
+function setMe(v){
+  me=v;locRun++;picking=false;$('map')?.classList.remove('picking');$('sug').replaceChildren();
+  $('q').value=$('hq').value=$('fg').value=$('fa').value='';
+  loadRoutes();render(true);
+  $('results').scrollIntoView();
+}
+/* keep the most accurate fix that arrives within a few seconds */
+function getFix(ok,fail){
+  if(!navigator.geolocation)return fail({code:0});
+  let best=null,timer=0,done=false,id=null;
+  const end=e=>{if(done)return;done=true;clearTimeout(timer);if(id!=null)navigator.geolocation.clearWatch(id);best?ok(best):fail(e)};
+  id=navigator.geolocation.watchPosition(p=>{
+    if(done)return;
+    if(!best||p.coords.accuracy<best.coords.accuracy)best=p;
+    if(best.coords.accuracy<=50)end();else if(!timer)timer=setTimeout(end,8000);
+  },e=>{if(e.code===1){best=null;end(e)}else if(!best)end(e)},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  if(done)navigator.geolocation.clearWatch(id);
+}
+const fromFix=p=>({xy:[p.coords.latitude,p.coords.longitude],gps:true,acc:Math.round(p.coords.accuracy)});
+const errKey=e=>e.code===1?'denied':e.code===0?'nogps':e.code===3?'slow':'nogps';
+function locate(button){
+  const run=++locRun;button.disabled=true;say('locating');
+  if(button.id==='locate')$('count').textContent=t('locating');
+  getFix(p=>{button.disabled=false;if(run!==locRun)return;const v=fromFix(p);say(km(v.xy,[26.8,30.8])>900?'outside':'');setMe(v)},
+  e=>{button.disabled=false;if(run!==locRun)return;say(errKey(e));openManual(true);render(false);window.scrollTo(0,0);$('aq').focus({preventScroll:true})});
+}
+function useSpot(xy,label){say('');setMe({xy,gps:false,label})}
+/* manual search: typed coordinates, then OpenStreetMap; the person confirms the match */
+async function findPlace(q){
+  const box=$('sug'),note=m=>box.replaceChildren(el('div',m));
+  const m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,،\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if(m&&Math.abs(+m[1])<=90&&Math.abs(+m[2])<=180)return useSpot([+m[1],+m[2]],tr('الإحداثيات التي أدخلتها','the coordinates you entered'));
+  if(q.trim().length<2)return;
+  const n=norm(q),local=places.filter(p=>[p.a,PLACE[p.a]].some(x=>x&&norm(x).includes(n))).slice(0,4)
+    .map(p=>btn(pl(p.a)+' – '+pl(p.g)+tr(' (مركز تقريبي)',' (approximate centre)'),()=>goPlace(p)));
+  const st=el('div',tr('جارٍ البحث…','Searching…'),'meta');st.setAttribute('role','status');box.replaceChildren(st,...[0,1,2].map(skel));$('ab').disabled=true;
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
+  try{
+   const res=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=eg&limit=5&accept-language='+lang+'&q='+encodeURIComponent(q),{signal:ctl.signal});
+   if(!res.ok)throw 0;
+   const found=(await res.json()).map(r=>btn(r.display_name,()=>useSpot([+r.lat,+r.lon],r.display_name.split(/[,،]/).slice(0,2).join('،'))));
+   const all=[...found,...local];
+   all.length?box.replaceChildren(el('div',tr('اختر المكان الصحيح:','Choose the right place:')),...all):note(tr('لم نجد هذا المكان. جرّب اسمًا آخر أو حدده على الخريطة.','Place not found. Try another name or pick it on the map.'));
+  }catch(e){
+   box.replaceChildren(el('div',tr('خدمة البحث غير متاحة الآن. اختر من القوائم أو حدد موقعك على الخريطة.','Search is unavailable. Use the lists or pick a point on the map.')),...local);
+  }finally{clearTimeout(timer);$('ab').disabled=false}
+}
+function openManual(open){$('manual').hidden=!open;$('manualBtn').setAttribute('aria-expanded',open)}
+function goPlace(p){say('');setMe({xy:p.xy,gps:false,place:[p.g,p.a]})}
+
+/* ---------- actions ---------- */
+const ext=(text,href,cls)=>{const a=el('a',text,'btn'+(cls?' '+cls:''));a.href=href;a.target='_blank';a.rel='noopener';a.onclick=e=>e.stopPropagation();return a};
+/* exact pins navigate by coordinates, others by address so Google geocodes the text */
+const dirUrl=c=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(c.x?c.lat+','+c.lng:[c.n,c.a,c.g,'مصر'].join('، '));
+function phones(c){const s=el('span');if(!c.p.length){s.textContent=t('na');return s}c.p.forEach((n,i)=>{if(i)s.append(' · ');const a=el('a',n,'ph');a.href='tel:'+n;a.style.color='var(--accent)';s.append(a)});return s}
+
+function card(c){
+ const d=dist(c),a=el('article',null,'church'+(selected===c?' sel':'')),top=el('div',null,'top'),head=el('div');
+ const h=el('h3');h.append(btn(cname(c),()=>openDetails(c)));
+ head.append(h,el('div',pl(c.g)+' · '+area(c.d),'meta'),el('div',locStatus(c),'meta'));top.append(head);
+ if(d!=null){const k=el('div',inArea(c,d)?t('inArea'):fmtKm(d),'km');if(!inArea(c,d))k.append(el('small',t('km')+(c.x?'':' '+t('approx'))));top.append(k)}
+ const ad=el('div',null,'addr');ad.append(el('bdi',c.a||t('na')));a.append(top,ad);
+ const e=etaNode(c);if(e)a.append(e);
+ const acts=el('div',null,'acts');acts.append(btn(t('details'),()=>openDetails(c)));
+ if(hasPlace(c))acts.append(ext(t('dir'),dirUrl(c),'primary'));
+ if(map&&c.lat!=null)acts.append(btn(tr('على الخريطة','On map'),()=>showOnMap(c)));
+ if(c.p.length){const call=el('a',t('call'),'btn');call.href='tel:'+c.p[0];call.onclick=ev=>ev.stopPropagation();acts.append(call)}
+ a.append(acts);a.onclick=()=>{
+   if(map&&c.lat!=null&&$('split').dataset.view==='both'&&innerWidth>860){selected=c;document.querySelectorAll('.church.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');flyToChurch(c)}
+   else openDetails(c)};return a;
+}
+
+function field(label,value){const f=el('div',null,'field');f.append(el('b',label));if(typeof value==='string'){const v=el('div',value);v.dir='auto';f.append(v)}else f.append(value);return f}
+/* ---------- detail page ---------- */
+const X={ar:{back:'العودة إلى الدليل',city:'المدينة',region:'المنطقة / المركز',loc:'الموقع على الخريطة',unsure:'غير مؤكد',approxLoc:'موقع تقريبي على مستوى المنطقة أو المركز، وليس موقع المبنى.',share:'مشاركة',getDist:'احسب المسافة من موقعي'},
+en:{back:'Back to directory',city:'City',region:'Area / district',loc:'Location on map',unsure:'Unconfirmed',approxLoc:'Approximate area-level location, not the building itself.',share:'Share',getDist:'Calculate distance from me'}};
+const xt=k=>X[lang][k];
+/* which fields each source note puts in doubt */
+const flags=c=>{const n=c.note||'';return{addr:/العنوان|رقم المبنى/.test(n),phone:/الهاتف|الرقم مسبوق/.test(n)&&c.p.length>0,exists:/وجود الكنيسة/.test(n)}};
+let mini=null,listY=0,fromList=false;
+const tag=()=>el('span',xt('unsure'),'warn');
+const current=()=>D.churches.find(c=>location.hash==='#c-'+c.id);
+function shareText(c){
+ const f=flags(c),u=b=>b?' ('+xt('unsure')+')':'',na=t('na');
+ const lines=[cname(c)+u(f.exists),t('gov')+': '+(pl(c.g)||na),xt('city')+': '+(c.city||na),xt('region')+': '+(area(c.d)||na),t('addr')+': '+(c.a||na)+u(f.addr&&c.a),t('phone')+': '+(c.p.join(' / ')||na)+u(f.phone)];
+ if(hasPlace(c))lines.push(t('dir')+': '+dirUrl(c));
+ if(pageUrl(c))lines.push(pageUrl(c));
+ return lines.join('\n');
+}
+function share(c,b){
+ const text=shareText(c);
+ const copy=()=>(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>b.textContent=t('copied'),()=>b.textContent=t('copyFail'));
+ if(navigator.share)navigator.share({title:cname(c),text}).catch(e=>{if(e.name!=='AbortError')copy()});else copy();
+}
+function askDistance(b){
+ if(!navigator.geolocation){b.textContent=t('nogps');return}
+ b.disabled=true;b.textContent=t('locating');
+ getFix(p=>{me=fromFix(p);loadRoutes();render(false);showPage()},e=>{b.disabled=false;b.textContent=t(errKey(e))});
+}
+/* public address of the published page; a QR to a local file or preview would open nothing */
+function siteBase(){
+  const ok=u=>{try{const x=new URL(u);return x.protocol==='https:'&&!/^(localhost|127\.|192\.168\.|10\.)|claudeusercontent|claude\.ai/.test(x.hostname)?x.origin+x.pathname+x.search:''}catch(e){return''}};
+  return ok(D.siteUrl||load('bcf-site',''))||ok(location.href);
+}
+const PATHS={};
+const pageUrl=c=>PATHS[c.id]||(siteBase()?siteBase()+'#c-'+c.id:'');
+const lines=v=>String(v||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const waNum=v=>{let n=String(v||'').replace(/[^\d+]/g,'').replace(/^\+|^00/,'');if(/^01\d{9}$/.test(n))n='2'+n;return /^[1-9]\d{9,14}$/.test(n)?n:''};
+const mapsUrl=c=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.x?c.lat+','+c.lng:[c.n,c.a,c.g,'مصر'].filter(Boolean).join('، '));
+const off=(label)=>{const b=btn(label+' – '+t('na'),()=>{});b.disabled=true;return b};
+function qrBlock(c){
+  const wrap=el('div'),url=pageUrl(c);
+  if(!url){
+    const i=el('input');i.type='url';i.placeholder='https://example.org/churches.html';i.setAttribute('aria-label',tr('رابط الموقع المنشور','Published site address'));
+    const m=el('div',tr('لا يمكن إنشاء رمز صالح قبل نشر الصفحة. أدخل رابط الموقع المنشور (https).','A working code needs the published page. Enter its https address.'),'note');
+    wrap.append(m,i,btn(tr('إنشاء الرمز','Create code'),()=>{const v=i.value.trim();D.siteUrl=v;if(siteBase()){save('bcf-site',v);showPage()}else{D.siteUrl='';m.textContent=tr('الرابط غير صالح. يجب أن يبدأ بـ https.','Invalid address. It must start with https.')}}));
+    return wrap;
+  }
+  const box=el('div');box.id='qr';const link=el('div',url,'meta ph');
+  const get=btn(tr('تنزيل رمز QR','Download QR code'),()=>{
+    const src=box.querySelector('canvas');if(!src)return;
+    const cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=cv.height=src.width+64;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(src,32,32);
+    cv.toBlob(bl=>download('qr-'+c.id+'.png',bl));
+  });get.disabled=true;
+  const draw=()=>{if(!box.isConnected)return;box.replaceChildren();new QRCode(box,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});get.disabled=false};
+  const fail=()=>box.textContent=tr('تعذّر تحميل مولّد الرمز. تأكد من الإنترنت.','Could not load the QR generator.');
+  if(window.QRCode)setTimeout(draw);else{const sc=el('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{sc.remove();fail()};document.head.append(sc)}
+  wrap.append(box,link,get);
+  if(load('bcf-admin',{})[c.id])wrap.append(el('div',tr('التعديلات محفوظة على هذا الجهاز فقط. انشر الملف المحدّث حتى تظهر لمن يمسح الرمز.','Changes are on this device only. Publish the updated file so scanners see them.'),'note'));
+  return wrap;
+}
+function fillPage(c){
+  const page=$('page'),f=flags(c),na=t('na');
+  const row=(label,value,doubt)=>{const r=field(label,value||na);if(typeof value==='string'&&value)r.lastChild.classList.add('pre');if(doubt&&value)r.firstChild.append(tag());return r};
+  const sec=(ar,en)=>el('h2',tr(ar,en),'sec');
+  /* details added without a verification date are shown as unconfirmed */
+  const extra=(k,list)=>row(tr(...LABEL[k]).replace(/ \(.*\)/,''),list,!c.ver);
+  if(mini){mini.remove();mini=null}
+  const title=el('h1',cname(c));if(f.exists)title.append(tag());
+  const perma=el('a',tr('رابط صفحة الكنيسة','Church page link'),'btn');perma.href=PATHS[c.id]?PATHS[c.id].replace("https://example.com/",''):'#c-'+c.id;
+  page.replaceChildren(btn(xt('back'),()=>{if(fromList)history.back();else location.hash=''}),title,
+    ...(c.ver?[el('div',tr('تاريخ آخر تحقق: ','Last verified: ')+c.ver,'note')]:[]));
+  if(cnote(c))page.append(el('div',cnote(c),'note'));
+
+  const pics=lines(c.photos).filter(u=>/^https:\/\//i.test(u));
+  page.append(sec('الصور','Photos'));
+  const none=()=>el('div',tr('لا توجد صور متوفرة لهذه الكنيسة.','No photos available for this church.'),'empty');
+  if(pics.length){const g=el('div',null,'photos');pics.forEach(u=>{const i=el('img');i.alt=cname(c);i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>{i.remove();if(!g.children.length)g.replaceWith(none())};i.src=u;g.append(i)});page.append(g)}
+  else page.append(none());
+
+  const acts=el('div',null,'acts');acts.append(perma);
+  if(c.p.length){const call=el('a',t('call'),'btn primary');call.href='tel:'+c.p[0];acts.append(call)}else acts.append(off(t('call')));
+  const wa=waNum(c.wa),waL=tr('واتساب','WhatsApp');
+  acts.append(wa?ext(waL,'https://wa.me/'+wa):off(waL));
+  if(hasPlace(c))acts.append(ext(c.x?tr('فتح على Google Maps','Open in Google Maps'):tr('البحث في Google Maps','Search Google Maps'),mapsUrl(c)),ext(t('dir'),dirUrl(c)));
+  acts.append(btn(xt('share'),x=>share(c,x)));
+  page.append(acts);
+
+  page.append(sec('المعلومات والتواصل','Details and contact'),    row(t('gov'),pl(c.g)),row(xt('city'),c.city),row(xt('region'),area(c.d)),row(t('addr'),c.a,f.addr),row(tr('حالة بيانات الموقع','Location data status'),locStatus(c)),row(t('phone'),c.p.length?phones(c):'',f.phone),extra('wa',c.wa));
+  if(lang==='en')page.append(row(t('name'),c.n));
+  const other=[c.alt,c.a2].filter(Boolean).join(' | ');if(other)page.append(row(t('alt'),other));
+
+  page.append(sec('الاجتماعات والخدمات','Meetings and services'),extra('times',lines(c.times).join('\n')),extra('weekly',lines(c.weekly).join('\n')),extra('serv',lines(c.serv).join('\n')));
+
+  const hasXY=c.lat!=null,box=el('div');box.id='mini';
+  if(hasPlace(c)){
+  page.append(sec('الموقع','Location'),row(tr('الإحداثيات','Coordinates'),c.x?c.lat+', '+c.lng:tr('غير متوفرة بشكل مؤكد','No confirmed coordinates')));
+  const d=dist(c),dv=el('div');
+  if(d!=null){dv.append(el('div',distText(c,d)));const e=etaNode(c);if(e)dv.append(e);else if(routeState)dv.append(routeNote())}
+  else dv.append(btn(xt('getDist'),askDistance));
+  page.append(row(t('dist'),dv));
+  if(hasXY&&!c.x)page.append(el('div',xt('approxLoc'),'note'));
+  if(hasXY&&window.L)page.append(box);else if(hasXY)page.append(el('div',t('noMap'),'meta'));
+
+  }
+  page.append(sec('رمز QR لصفحة الكنيسة','QR code for this page'),qrBlock(c));
+
+  const more=el('div',null,'acts');
+  more.append(btn(tr('تعديل البيانات','Edit details'),()=>location.hash='edit-'+c.id),btn(tr('أبلغ عن خطأ','Report an error'),()=>location.hash='report-'+c.id));
+  if(load('bcf-admin',{})[c.id])more.append(btn(tr('تنزيل الموقع المحدّث','Download updated site'),()=>{D.siteUrl=siteBase();downloadSite()}),
+    btn(isLocal(c)?tr('حذف هذه الإضافة','Remove this addition'):tr('التراجع عن التعديل','Undo my changes'),()=>{const p=load('bcf-admin',{});delete p[c.id];save('bcf-admin',p);applyPatches();if(!D.churches.some(x=>x.id===c.id))location.hash='';applyLang()}));
+  page.append(more);
+  if(hasXY&&window.L){
+   mini=L.map(box,{scrollWheelZoom:false}).setView([c.lat,c.lng],c.x?16:12);
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(mini);
+   if(c.x)L.marker([c.lat,c.lng],{icon:icon('✝','pin',28)}).addTo(mini);
+   else L.circle([c.lat,c.lng],{radius:2000}).addTo(mini);
+  }
+}
+function showPage(){
+ const h=location.hash.slice(1),c=current(),m=h.match(/^(report|edit)-(.+)$/),target=m&&D.churches.find(x=>x.id===m[2]);
+ const view=c?'c':h==='suggest'||h==='review'?h:target?m[1]:'';
+ const was=document.body.classList.contains('detail');
+ if(view&&!was)listY=scrollY;
+ document.body.classList.toggle('detail',!!view);$('page').hidden=!view;selected=c||selected;
+ if(mini){mini.remove();mini=null}
+ if(view){if(c)fillPage(c);else if(view==='review')reviewPage();else formPage(view,target);window.scrollTo({top:0,behavior:'instant'})}
+ else{fromList=false;if(was){window.scrollTo({top:listY,behavior:'instant'});if(map)quiet(()=>map.invalidateSize())}}
+}
+
+/* ---------- local storage, forms, dashboard ---------- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const ORIGINAL=JSON.stringify(D.churches);
+let queue=load('bcf-queue',[]);
+const isLocal=c=>!JSON.parse(ORIGINAL).some(o=>o.id===c.id);
+function applyPatches(){
+ const p=load('bcf-admin',{}),m=new Map(JSON.parse(ORIGINAL).map(c=>[c.id,c]));
+ Object.entries(p).forEach(([id,c])=>c?m.set(id,c):m.delete(id));
+ D.churches=[...m.values()];hay=new Map(D.churches.map(hayOf));
+}
+function patch(id,c){const p=load('bcf-admin',{});p[id]=c;const ok=save('bcf-admin',p);applyPatches();return ok}
+const KEYS=['n','g','d','city','a','phone','wa','times','weekly','serv','photos','ver','lat','lng','note'];
+const LABEL={wa:['رقم واتساب (المؤكد فقط)','WhatsApp number (confirmed only)'],times:['مواعيد اجتماعات العبادة','Worship meeting times'],weekly:['الاجتماعات الأسبوعية (كل اجتماع في سطر)','Weekly meetings (one per line)'],serv:['الخدمات المتاحة (كل خدمة في سطر)','Available services (one per line)'],photos:['روابط الصور (https، رابط في كل سطر)','Photo links (https, one per line)'],ver:['تاريخ التحقق من البيانات (اتركه فارغًا إن لم تتحقق)','Date verified (leave empty if not checked)'],n:['اسم الكنيسة','Church name'],g:['المحافظة','Governorate'],d:['المنطقة / المركز','Area'],city:['المدينة','City'],a:['العنوان التفصيلي','Address'],phone:['رقم الهاتف','Phone'],lat:['خط العرض (من موقع مؤكد فقط)','Latitude (verified only)'],lng:['خط الطول (من موقع مؤكد فقط)','Longitude (verified only)'],note:['ملاحظات ومصدر المعلومة','Notes and source']};
+const lb=k=>tr(...LABEL[k]);
+const values=c=>({n:c.n,g:c.g,d:c.d,city:c.city||'',a:c.a,phone:c.p.join(' / '),lat:c.x?String(c.lat):'',lng:c.x?String(c.lng):'',note:c.note||'',wa:c.wa||'',times:c.times||'',weekly:c.weekly||'',serv:c.serv||'',photos:c.photos||'',ver:c.ver||''});
+const clean=o=>Object.fromEntries(KEYS.map(k=>[k,String(o?.[k]??'').slice(0,500).trim()]));
+function toChurch(v,old){
+ const id=old?old.id:'BR-'+String(Math.max(53,...D.churches.map(c=>+num(c)||0))+1).padStart(3,'0');
+ const c={...(old||{alt:'',a2:'',m:'',lat:null,lng:null,x:false}),id,n:v.n,g:v.g,d:v.d,city:v.city,a:v.a,note:v.note,wa:v.wa,times:v.times,weekly:v.weekly,serv:v.serv,photos:v.photos,ver:v.ver,p:v.phone.split(/[\/,،]+/).map(x=>x.replace(/[^\d+]/g,'')).filter(Boolean)};
+ if(v.lat&&v.lng){c.lat=+v.lat;c.lng=+v.lng;c.x=true}
+ else if(old&&(old.x||old.g!==v.g||old.d!==v.d)){c.lat=c.lng=null;c.x=false}
+ return c;
+}
+/* requests go to the directory admin: fill in a WhatsApp number (e.g. 2010...) and/or an email */
+const ADMIN_WA='',ADMIN_EMAIL='';
+const KIND={edit:['طلب تعديل بيانات','Edit request'],suggest:['اقتراح إضافة كنيسة','New church suggestion'],report:['بلاغ عن خطأ','Error report']};
+function sendBox(item,target){
+ const head=tr(...KIND[item.kind])+(target?': '+cname(target)+' ('+target.id+')':'');
+ const text=[head,...Object.entries(item.v).map(([k,x])=>lb(k)+': '+(x||tr('(مسح)','(cleared)'))),'',JSON.stringify(item)].join('\n');
+ const copy=b=>navigator.clipboard?.writeText(text).then(()=>b.textContent=t('copied'),()=>b.textContent=t('copyFail'));
+ const acts=el('div',null,'acts');
+ if(ADMIN_WA)acts.append(ext(tr('إرسال على واتساب','Send on WhatsApp'),'https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(text),'primary'));
+ if(ADMIN_EMAIL){const a=el('a',tr('إرسال بالإيميل','Send by email'),'btn');a.href='mailto:'+ADMIN_EMAIL+'?subject='+encodeURIComponent(head)+'&body='+encodeURIComponent(text);acts.append(a)}
+ acts.append(btn(tr('مشاركة','Share'),b=>{if(navigator.share)navigator.share({text}).catch(()=>{});else copy(b)}),btn(t('copy'),copy));
+ const out=el('textarea');out.readOnly=true;out.value=text;out.onfocus=()=>out.select();
+ return[el('p',tr('طلبك لم يُرسل بعد. أرسله لمسؤول الدليل، وسيظل قيد المراجعة حتى يوافق عليه.','Not sent yet. Send it to the directory admin; it stays under review until approved.')),acts,out];
+}
+const core=s=>norm(s).replace(/(^| )(كنيسه|اجتماع|الاخوه|بالاسماعيليه)(?= |$)/g,'').trim();
+const findDup=v=>D.churches.find(c=>c.g===v.g&&([c.n,...String(c.alt||'').split('|')].some(n=>core(n)&&core(n)===core(v.n))||(!areaOnly(v)&&norm(v.a)===norm(c.a))));
+/* admin review: open the page with #review, paste a received message, approve it */
+function reviewPage(){
+ const page=$('page'),form=el('form',null,'form'),box=el('textarea'),res=el('div');
+ box.required=true;box.rows=8;
+ const show=el('button',tr('عرض الطلب','Show request'),'primary');show.type='submit';
+ form.append(el('label',tr('الصق رسالة الطلب هنا','Paste the request message here')),box,show);
+ form.onsubmit=e=>{
+  e.preventDefault();let item,old;
+  try{item=JSON.parse(box.value.split('\n').reverse().find(l=>l.trim().startsWith('{')));old=D.churches.find(c=>c.id===item.id);if(!KIND[item.kind]||!item.v||(item.kind!=='suggest'&&!old))throw 0}
+  catch(err){res.replaceChildren(el('div',tr('تعذّر قراءة الطلب. انسخ الرسالة كاملة.','Could not read the request. Copy the whole message.'),'note'));return}
+  const now=old?values(old):clean({});
+  res.replaceChildren(el('h2',tr(...KIND[item.kind])+(old?': '+cname(old):'')),
+   ...KEYS.filter(k=>k in item.v).map(k=>field(lb(k),(old?(now[k]||t('na'))+' ← ':'')+(String(item.v[k])||t('na')))),
+   btn(tr('موافقة وتطبيق','Approve and apply'),()=>{
+    const change={...item.v};if(item.kind==='report')delete change.note;
+    const v=clean({...now,...change});if(!v.n||!v.g)return;
+    const dup=!old&&findDup(v);
+    if(dup){res.append(el('div',tr('هذه الكنيسة مسجلة بالفعل: ','Already listed: ')+cname(dup),'note'),btn(tr('تعديل السجل الموجود','Edit the existing record'),()=>{location.hash='edit-'+dup.id}));return}
+    const c=toChurch(v,old);if(!patch(c.id,c))return;
+    applyLang();location.hash='c-'+c.id;
+   },'primary'));
+ };
+ page.replaceChildren(btn(xt('back'),()=>{location.hash=''}),el('h1',tr('مراجعة الطلبات','Review requests')),form,res);
+}
+function formPage(view,target){
+ const page=$('page'),admin=view==='add';
+ const init=target?values(target):clean({});
+ const heads={edit:tr('تعديل بيانات الكنيسة','Edit church details'),add:tr('إضافة كنيسة','Add a church'),suggest:tr('اقتراح كنيسة غير موجودة','Suggest a church'),report:tr('الإبلاغ عن خطأ','Report an error')};
+ const form=el('form',null,'form'),msg=el('div',null,'note');msg.hidden=true;
+ const keys=view==='report'?['a','phone','wa','times','weekly','serv','note']:KEYS;
+ keys.forEach(k=>{
+  const w=el('label',lb(k)),i=el(k==='g'?'select':['note','times','weekly','serv','photos'].includes(k)?'textarea':'input');i.name=k;
+  if(k==='g')i.append(opt('',t('pickG')),...Object.keys(D.areas).map(g=>opt(g,pl(g))));
+  if(k==='d'){i.setAttribute('list','dl-'+k);const l=el('datalist');l.id='dl-'+k;l.append(...[...new Set(D.churches.map(c=>c[k]))].map(x=>opt(x,x)));w.append(l)}
+  if(k==='lat'||k==='lng'){i.type='number';i.step='any';i.min=k==='lat'?22:24.6;i.max=k==='lat'?31.7:37}
+  if(k==='phone'||k==='wa')i.type='tel';
+  if(k==='ver'){i.type='date';i.max=new Date().toISOString().slice(0,10)}
+  i.value=init[k]||'';i.required=view==='report'?k==='note':['n','g'].includes(k);w.append(i);form.append(w);
+ });
+ const send=el('button',admin?tr('حفظ','Save'):tr('إرسال للمراجعة','Send for review'),'primary');send.type='submit';form.append(send);
+ form.onsubmit=e=>{
+  e.preventDefault();const v=clean({...init,...Object.fromEntries(new FormData(form))});
+  const fail=m=>{msg.textContent=m;msg.hidden=false};
+  if(!!v.lat!==!!v.lng)return fail(tr('أدخل خط العرض والطول معًا أو اتركهما فارغين.','Enter both coordinates or neither.'));
+  if(admin){
+   const c=toChurch(v,target);if(!patch(c.id,c))return fail(tr('تعذّر الحفظ في هذا المتصفح.','This browser could not save.'));
+   applyLang();location.hash='c-'+c.id;return;
+  }
+  const changed=Object.fromEntries(KEYS.filter(k=>view==='suggest'?v[k]:v[k]!==init[k]).map(k=>[k,v[k]]));
+   if(target&&!Object.keys(changed).length)return fail(tr('لم تغيّر أي بيانات.','You have not changed anything.'));
+   const item={kind:view,id:target?.id||'',v:changed};queue.push(item);save('bcf-queue',queue);
+   msg.hidden=true;form.replaceChildren(...sendBox(item,target));
+  };
+page.replaceChildren(btn(xt('back'),()=>{location.hash=target?'c-'+target.id:''}),el('h1',heads[view]));
+ if(target)page.append(el('p',cname(target)));
+ page.append(msg,form);
+}
+function download(name,blob){const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function downloadSite(){
+ const json=JSON.stringify(D).replace(/</g,'\\u003c');
+ download('Brethren_Churches_Finder.html',new Blob([SRC.replace(/^const D=\{.*\};$/m,()=>'const D='+json+';')],{type:'text/html'}));
+}
+function openDetails(c){fromList=true;location.hash='c-'+c.id}
+
+
+/* ---------- map ---------- */
+let map=null,pins=null,meLayer=null,byKey=new Map(),street=null,sat=null,gl=null,glPop=null,glMe=null,mode='street',selKey=null,flight=0;
+if(window.L){
+ map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5}).setView([28,31],6);
+ /* drawn underneath the tiles so the map stays readable if tiles cannot load */
+ map.createPane('nile').style.zIndex=150;
+ [[[22,31.4],[24.09,32.9],[25.7,32.64],[26.16,32.72],[26.05,32.2],[26.56,31.7],[27.18,31.18],[28.1,30.75],[29.07,31.1],[30.05,31.23]],[[30.05,31.23],[30.6,30.9],[31.4,30.4]],[[30.05,31.23],[30.8,31.3],[31.45,31.83]]].forEach(p=>L.polyline(p,{pane:'nile',color:'#9aaca2',weight:4,interactive:false}).addTo(map));
+ street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'street-tiles',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ pins=(L.markerClusterGroup?L.markerClusterGroup({maxClusterRadius:50,showCoverageOnHover:false,spiderfyOnMaxZoom:true,
+    iconCreateFunction:cl=>{const n=cl.getAllChildMarkers().reduce((n,m)=>n+m.options.count,0);return icon(n,'clus',n<5?38:n<15?46:54)}}):L.layerGroup()).addTo(map);
+  map.on('moveend',()=>{if(quietly||!$('map').offsetWidth||!$('follow').checked)return;bounds=map.getBounds();applyArea()});meLayer=L.layerGroup().addTo(map);
+  map.on('click',e=>{if(!picking)return;const p=e.latlng.wrap();useSpot([p.lat,p.lng],tr('النقطة المحددة على الخريطة','the point picked on the map'))});
+}else $('map').textContent=T[lang].noMap;
+
+const icon=(html,cls,size)=>L.divIcon({html:'<div class="'+cls+'">'+html+'</div>',className:'',iconSize:[size,size]});
+let bounds=null,quietly=false,fitted=false,baseCount='';
+const quiet=fn=>{quietly=true;try{fn()}finally{quietly=false}};
+function miniCard(c){
+  const d=dist(c),b=el('div',null,'pc'),acts=el('div',null,'acts');
+  b.append(el('b',cname(c)),el('div',pl(c.g)+' · '+area(c.d)),el('div',c.a||t('na')));
+  if(!c.x)b.append(el('small',tr('موقع تقريبي على مستوى المنطقة','Approximate, area-level position')));
+  if(d!=null)b.append(el('div',distText(c,d)));
+  acts.append(btn(t('details'),()=>openDetails(c)),ext(t('dir'),dirUrl(c)));
+  if(c.p.length){const a=el('a',t('call'),'btn');a.href='tel:'+c.p[0];acts.append(a)}
+  b.append(acts);return b;
+}
+function drawPins(list){
+  if(!map)return;pins.clearLayers();meLayer.clearLayers();byKey=new Map();
+  const groups=new Map();list.forEach(c=>{if(c.lat==null)return;(groups.get(key(c))||groups.set(key(c),[]).get(key(c))).push(c)});
+  const nearKey=me&&list[0]&&list[0].lat!=null&&key(list[0]);
+  groups.forEach((cs,k)=>{
+   const many=cs.length>1,m=L.marker([cs[0].lat,cs[0].lng],{count:cs.length,title:many?t('here',cs.length):cname(cs[0]),
+    near:k===nearKey,approx:!cs.some(c=>c.x),icon:pinIcon(cs.length,k===nearKey,!cs.some(c=>c.x),k===selKey)});
+   m.on('click',()=>select(k));
+   const box=el('div');if(many)box.append(el('b',t('here',cs.length)));box.append(...cs.map(miniCard));
+   m.bindPopup(box,{minWidth:230,maxWidth:280});pins.addLayer(m);byKey.set(k,m);
+  });
+  if(me?.acc)L.circle(me.xy,{radius:me.acc,weight:1,interactive:false}).addTo(meLayer);
+  if(me)L.marker(me.xy,{icon:icon('','me',18),title:t('youMap'),zIndexOffset:2000}).bindTooltip(t('youMap')).addTo(meLayer);
+  glSync();
+}
+/* narrow the list to what the map shows, after the person moves it */
+function applyArea(){
+  if(!bounds)return;
+  const inside=shown.filter(c=>c.lat!=null&&bounds.contains([c.lat,c.lng]));
+  const all=btn(tr('عرض كل النتائج','Show all results'),()=>{bounds=null;render(true)});
+  $('count').replaceChildren(baseCount+' · '+tr('داخل نطاق الخريطة: ','In map view: ')+inside.length+' ',all);
+  $('list').replaceChildren(...(inside.length?inside.map(card):[el('div',tr('لا توجد كنائس في هذا الجزء من الخريطة.','No churches in this part of the map.'),'empty')]));
+}
+function drawChips(){
+  const sel=$('fg').value,base=D.churches;
+  const counts=new Map();base.forEach(c=>counts.set(c.g,(counts.get(c.g)||0)+1));
+  const chip=(v,text)=>{const b=btn(text,()=>{$('fg').value=v;render(true)});b.setAttribute('aria-pressed',sel===v);return b};
+  $('chips').replaceChildren(chip('',tr('كل المحافظات','All governorates')+' ('+base.length+')'),
+    ...[...counts].sort((a,b)=>b[1]-a[1]).map(([g,n])=>chip(g,(pl(g)||t('na'))+' ('+n+')')));
+}
+function fitMap(){
+  if(!map||!$('map').offsetWidth){fitted=false;return}
+  const pts=(me?shown.slice(0,5):shown).filter(c=>c.lat!=null).map(c=>[c.lat,c.lng]);
+  if(me)pts.push(me.xy);
+  quiet(()=>{map.invalidateSize();
+   if(pts.length)map.fitBounds(pts,{padding:[36,36],maxZoom:12,animate:false});});
+  if(gl&&pts.length){const b=L.latLngBounds(pts);gl.fitBounds([[b.getWest(),b.getSouth()],[b.getEast(),b.getNorth()]],{padding:48,maxZoom:11,pitch:55,duration:calm()?0:800})}
+  fitted=true;
+}
+function setView(v){
+  $('split').dataset.view=v;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+  if(map&&$('map').offsetWidth){if(fitted)quiet(()=>map.invalidateSize());else fitMap();if(gl)gl.resize()}
+}
+function showOnMap(c){
+  selected=c;setView($('split').dataset.view==='both'?'both':'map');
+  document.querySelector('.mapframe').scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});
+  flyToChurch(c);
+}
+
+/* ---------- map styles, markers and movement ---------- */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pinSvg=(near,approx)=>'<svg xmlns="http://www.w3.org/2000/svg" width="72" height="88" viewBox="0 0 36 44"><path d="M18 1.500C28 3 34 9 34 17.500C34 27 26 34 18 42.500C10 34 2 27 2 17.500C2 9 8 3 18 1.500Z" fill="'+(near?'#ffbe55':'#0e1a3a')+'" stroke="#ffffff" stroke-width="2"'+(approx?' stroke-dasharray="3 2.500"':'')+'/><path d="M18 8v6M15.500 10.500h5M10 20l8-6 8 6M12 19v9h12v-9M16 28v-4a2 2.500 0 0 1 4 0v4" fill="none" stroke="'+(near?'#0e1a3a':'#ffffff')+'" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pinIcon=(n,near,approx,sel)=>L.divIcon({html:'<div class="mk'+(sel?' sel':'')+'">'+pinSvg(near,approx)+(n>1?'<b>'+n+'</b>':'')+'</div>',className:'',iconSize:[36,44],iconAnchor:[18,43],popupAnchor:[0,-40]});
+function select(k){
+  const paint=(key,on)=>{const m=byKey.get(key);if(m)m.setIcon(pinIcon(m.options.count,m.options.near,m.options.approx,on))};
+  if(selKey!==k){paint(selKey,false);selKey=k;paint(k,true)}
+  if(gl&&gl.getLayer('sel'))gl.setFilter('sel',['==',['get','k'],String(k)]);
+}
+/* approximate points stay zoomed out, so the view never implies a specific building */
+function flyToChurch(c){
+  const k=key(c),m=byKey.get(k);if(!m||!map)return;
+  const exact=!m.options.approx,z=exact?16:13,ll=m.getLatLng(),run=++flight;select(k);
+  if(mode==='3d'&&gl){gl[calm()?'jumpTo':'flyTo']({center:[ll.lng,ll.lat],zoom:z-1,pitch:55,speed:1.1,offset:[0,110]});glPopup(k);return}
+  if(!$('map').offsetWidth)return;
+  map.invalidateSize();map.closePopup();
+  quietly=true;
+  const release=()=>setTimeout(()=>{if(run===flight)quietly=false},500);
+  const arrive=()=>{
+    if(run!==flight)return;
+    const open=()=>{m.openPopup();release()};
+    pins.zoomToShowLayer?pins.zoomToShowLayer(m,open):open();
+  };
+  if(calm()){map.setView(ll,z,{animate:false});arrive()}
+  else if(map.getZoom()===z&&map.getCenter().distanceTo(ll)<20)arrive();
+  else{map.once('moveend',arrive);map.flyTo(ll,z,{duration:Math.min(1.8,Math.max(.7,map.getCenter().distanceTo(ll)/2.5e5)),easeLinearity:.2})}
+}
+
+/* 3D: the library is downloaded only when someone asks for it */
+const GLV='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl';
+const canGL=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
+let glLoad=null;
+function loadGL(){
+  return glLoad||(glLoad=new Promise((ok,fail)=>{
+    const css=el('link');css.rel='stylesheet';css.href=GLV+'.css';
+    const js=el('script');js.src=GLV+'.js';
+    js.onload=()=>{try{const r=maplibregl.setRTLTextPlugin('https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js',true);r&&r.catch(()=>{})}catch(e){}ok()};
+    js.onerror=()=>{glLoad=null;js.remove();fail()};
+    document.head.append(css,js);
+  }));
+}
+function glData(){
+  return{type:'FeatureCollection',features:[...byKey].map(([k,m])=>{const p=m.getLatLng(),o=m.options;
+    return{type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{k:String(k),n:o.count,img:'pin-'+(o.near?1:0)+(o.approx?1:0),label:o.count>1?String(o.count):''}}})};
+}
+function glSync(){
+  if(!gl||!gl.getSource('ch'))return;
+  if(glPop){glPop.remove();glPop=null}
+  gl.getSource('ch').setData(glData());
+  if(glMe){glMe.remove();glMe=null}
+  if(me){const d=el('div',null,'me');d.style.cssText='width:18px;height:18px';glMe=new maplibregl.Marker({element:d}).setLngLat([me.xy[1],me.xy[0]]).addTo(gl)}
+}
+function glPopup(k){
+  const m=byKey.get(k)||[...byKey].find(([x])=>String(x)===String(k))?.[1];if(!m)return;
+  if(glPop)glPop.remove();
+  const box=el('div'),list=shown.filter(c=>c.lat!=null&&String(key(c))===String(k));
+  box.append(...list.map(miniCard));
+  glPop=new maplibregl.Popup({anchor:'bottom',offset:58,maxWidth:'280px',focusAfterOpen:false}).setLngLat([m.getLatLng().lng,m.getLatLng().lat]).setDOMContent(box).addTo(gl);
+}
+function startGL(){
+  const c=map.getCenter();
+  gl=new maplibregl.Map({container:'map3d',style:'https://tiles.openfreemap.org/styles/liberty',center:[c.lng,c.lat],zoom:Math.max(map.getZoom()-1,4),pitch:55,cooperativeGestures:true});
+  gl.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
+  const me3=gl;
+  const timer=setTimeout(()=>{if(gl===me3&&!gl.getSource('ch'))glFail()},15000);
+  gl.on('load',async()=>{
+    clearTimeout(timer);
+    await Promise.all([0,1].flatMap(n=>[0,1].map(a=>new Promise(done=>{
+      const i=new Image(72,88);i.onload=()=>{gl===me3&&gl.addImage('pin-'+n+a,i,{pixelRatio:2});done()};i.onerror=done;
+      i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pinSvg(!!n,!!a));
+    }))));
+    if(gl!==me3)return;
+    gl.addSource('ch',{type:'geojson',data:glData(),cluster:true,clusterRadius:50,clusterProperties:{total:['+',['get','n']]}});
+    gl.addLayer({id:'clus',type:'circle',source:'ch',filter:['has','point_count'],paint:{'circle-color':'#0e1a3a','circle-radius':['step',['get','total'],19,5,23,15,27],'circle-stroke-color':'#ffbe55','circle-stroke-width':3}});
+    gl.addLayer({id:'clusN',type:'symbol',source:'ch',filter:['has','point_count'],layout:{'text-field':['to-string',['get','total']],'text-font':['Noto Sans Bold'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#ffffff'}});
+    const layer=(id,filter,size)=>gl.addLayer({id,type:'symbol',source:'ch',filter,layout:{'icon-image':['get','img'],'icon-size':size,'icon-anchor':'bottom','icon-allow-overlap':true,'text-field':['get','label'],'text-font':['Noto Sans Bold'],'text-size':12,'text-offset':[1.3,-3.4],'text-allow-overlap':true},paint:{'text-color':'#0e1a3a','text-halo-color':'#ffffff','text-halo-width':3}});
+    layer('pt',['!',['has','point_count']],1);
+    layer('sel',['==',['get','k'],String(selKey)],1.3);
+    glSync();
+    if(mode==='3d'){$('map3d').classList.remove('loading');$('map').style.visibility='hidden';glBusy(false);modeText()}
+    if(selected&&byKey.has(key(selected)))flyToChurch(selected);
+    gl.on('click','clus',async e=>{const f=e.features[0],z=await gl.getSource('ch').getClusterExpansionZoom(f.properties.cluster_id);gl.easeTo({center:f.geometry.coordinates,zoom:z,duration:calm()?0:700})});
+    gl.on('click','pt',e=>{const k=e.features[0].properties.k;select([...byKey.keys()].find(x=>String(x)===k));glPopup(k)});
+    ['clus','pt'].forEach(l=>{gl.on('mouseenter',l,()=>gl.getCanvas().style.cursor='pointer');gl.on('mouseleave',l,()=>gl.getCanvas().style.cursor='')});
+  });
+  gl.on('moveend',e=>{
+    if(gl!==me3||!e.originalEvent||!$('follow').checked)return;
+    const b=gl.getBounds();bounds=L.latLngBounds([b.getSouth(),b.getWest()],[b.getNorth(),b.getEast()]);applyArea();
+  });
+}
+const glBusy=on=>document.querySelector('#modes [data-mode="3d"]').setAttribute('aria-busy',on);
+function glFail(){
+  glBusy(false);
+  if(gl){gl.remove();gl=null}glPop=glMe=null;setMode('street');
+  $('modeNote').textContent=tr('تعذّر تشغيل العرض ثلاثي الأبعاد، فعدنا إلى الخريطة العادية.','3D view could not start, so the standard map is back.');
+}
+async function setMode(v){
+  if(!map)return;
+  const was=mode;mode=v;flight++;quiet(()=>map.stop());
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===v));
+  modeText();
+  if(was==='3d'&&v!=='3d'){
+    glBusy(false);
+    $('map3d').hidden=true;$('map').style.visibility='';
+    if(gl){const c=gl.getCenter();quiet(()=>map.setView([c.lat,c.lng],Math.round((gl.getZoom()+1)*2)/2,{animate:false}));gl.remove();gl=null;glPop=glMe=null}
+  }
+  if(v!=='3d'){
+    if(v==='sat'){
+      sat=sat||L.layerGroup([
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:17,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}),
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:17})]);
+      map.removeLayer(street);sat.addTo(map);
+    }else{if(sat)map.removeLayer(sat);street.addTo(map)}
+    try{localStorage.setItem('bcf-map',v)}catch(e){}
+    return;
+  }
+  $('map3d').classList.add('loading');$('map3d').hidden=false;glBusy(true);
+  $('modeNote').textContent=tr('جارٍ تحميل العرض ثلاثي الأبعاد…','Loading the 3D view…');
+  try{await loadGL();if(mode!=='3d'||gl)return;startGL()}catch(e){glFail()}
+}
+function modeText(){
+  const names={street:tr('خريطة','Map'),sat:tr('قمر صناعي','Satellite'),'3d':tr('ثلاثي الأبعاد','3D')};
+  document.querySelectorAll('#modes button').forEach(b=>b.textContent=names[b.dataset.mode]);
+  $('mapHome').textContent=tr('عرض الكل','Show all');
+  $('modes').setAttribute('aria-label',tr('نوع العرض','Map view'));
+  $('modeNote').textContent=mode==='street'?'':tr('العلامة ذات الإطار المتقطع موقعها تقريبي، وليست على مبنى الكنيسة نفسه.','A dashed marker is approximate and is not on the church building itself.')+(mode==='3d'?tr(' المباني المجسمة لا تظهر في كل المناطق.',' 3D buildings are not available everywhere.'):'');
+}
+if(map){
+  document.querySelector('#modes [data-mode="3d"]').hidden=!canGL;
+  document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{if(b.dataset.mode!==mode)setMode(b.dataset.mode)});
+  $('mapHome').onclick=()=>{flight++;map.stop();map.closePopup();if(glPop){glPop.remove();glPop=null}select(null);selected=null;document.querySelectorAll('.church.sel').forEach(x=>x.classList.remove('sel'));bounds=null;quietly=false;render(true)};
+  try{if(localStorage.getItem('bcf-map')==='sat')setMode('sat')}catch(e){}
+}else $('modes').hidden=$('mapHome').hidden=true;
+
+/* ---------- list ---------- */
+function render(refit){
+ const query=$('q').value.trim(),found=query?search(query):null,g=$('fg').value;
+ const areas=[...new Set(D.churches.filter(c=>!g||c.g===g).map(areaKey))].sort((a,b)=>pl(a.split('|')[1]).localeCompare(pl(b.split('|')[1]),lang));
+ const fa=areas.includes($('fa').value)?$('fa').value:'';
+ $('fa').replaceChildren(opt('',tr('كل المناطق','All areas')),...areas.map(k=>{const[ag,an]=k.split('|');return opt(k,pl(an)+(g?'':' – '+pl(ag)))}));
+ $('fa').value=fa;
+ shown=D.churches.filter(c=>(!g||c.g===g)&&(!fa||areaKey(c)===fa));shown=shown.filter(c=>!found||found.has(c.id));
+  let outside=null,noXY=0;
+  if(me){
+    noXY=shown.filter(c=>c.lat==null).length;
+    shown.sort((a,b)=>(dist(a)??1e9)-(dist(b)??1e9)||a.n.localeCompare(b.n,'ar'));
+    outside=shown.find(c=>c.lat!=null)||null;
+    if(!found)shown=shown.filter(c=>c.lat==null?!!(g||fa):dist(c)<=radius());
+    if(g||fa||found)noXY=0;
+    /* order by road distance only when every result has one, so measures are not mixed */
+    if(shown.length&&shown.every(c=>routes.has(key(c))))shown.sort((a,b)=>routes.get(key(a)).m-routes.get(key(b)).m||dist(a)-dist(b));
+  }else shown.sort((a,b)=>pl(a.g).localeCompare(pl(b.g),lang)||cname(a).localeCompare(cname(b),lang));
+  if(found&&!me)shown.sort((a,b)=>found.get(b.id).s-found.get(a.id).s);
+
+  const n=+$('fn').value;if(me&&n)shown=shown.slice(0,n);
+  $('rad').disabled=!me;
+  $('radl').textContent=tr('نطاق البحث: ','Search radius: ')+radius()+' '+t('km')+tr(' بخط مستقيم',' in a straight line')+(me?'':tr(' (حدد موقعك أولًا)',' (set your location first)'));
+
+ const box=$('nearest');box.hidden=!(me&&shown.length&&!found&&!g&&!fa);
+ if(!box.hidden){
+  const c=shown[0],info=el('div'),others=shown.filter(x=>key(x)===key(c)).length-1;
+  info.append(el('small',(me.gps?t('nearest'):t('nearestTo',meLabel()))+(c.x?'':tr(' (تقديريًا)',' (estimated)'))),el('h2',cname(c)),el('div',distText(c,dist(c))+' · '+pl(c.g)+' · '+area(c.d),'meta'));
+  const ad=el('div',null,'addr');ad.append(el('bdi',c.a));info.append(ad);
+  const e=etaNode(c);if(e)info.append(e);else if(routeState)info.append(routeNote());
+  if(others>0&&!c.x)info.append(el('div',t('same',others),'mapnote'));
+  const acts=el('div',null,'acts');acts.append(ext(t('dir'),dirUrl(c),'primary'),btn(t('details'),()=>openDetails(c)));
+  box.replaceChildren(info,acts);
+ }
+
+ $('count').textContent=t('count',shown.length,D.churches.length)+(me?' · '+t('sorted',meLabel()):'')
+   +(me?.acc?tr(' · دقة GPS نحو ',' · GPS accuracy about ')+me.acc+tr(' متر',' m')+(me.acc>1000?tr(' (ضعيفة، حدد موقعك على الخريطة)',' (poor, pick your spot on the map)'):''):'')
+   +(noXY?tr(' · كنائس بلا موقع ولا تدخل في النطاق: ',' · churches with no position, not in radius: ')+noXY:'');
+ $('list').replaceChildren(...shown.map(card));
+ if(!shown.length){
+  const empty=el('div',null,'empty'),q=norm($('q').value);
+  /* a known town with no listed church: offer the nearest ones to it */
+  const hit=places.find(p=>q.length>1&&[p.a,p.g,PLACE[p.a],PLACE[p.g]].some(n=>n&&norm(n).includes(q)))||(g&&places.find(p=>p.g===g));
+    if(me&&outside){
+      const d=dist(outside),r=Math.ceil(d/5)*5;
+      empty.append(el('p',tr('لا توجد كنيسة داخل '+radius()+' كم. الأقرب: '+cname(outside)+' على نحو '+fmtKm(d)+' كم.','No church within '+radius()+' km. Nearest: '+cname(outside)+', about '+fmtKm(d)+' km.')));
+      empty.append(r<=100?btn(tr('وسّع النطاق إلى '+r+' كم','Widen to '+r+' km'),()=>{$('rad').value=r;render(true)},'primary'):btn(t('details'),()=>openDetails(outside)));
+    }else empty.append(el('p',t(hit?'noneNear':'none')));
+    if(!me&&hit)empty.append(btn(t('nearPlace',pl(hit.a)),()=>goPlace(hit),'primary'));
+  $('list').append(empty);
+ }
+ drawPins(shown);
+ if(refit){bounds=null;fitMap()}
+  baseCount=$('count').textContent;applyArea();drawChips();
+}
+
+/* ---------- language ---------- */
+const opt=(v,text)=>{const o=el('option',text);o.value=v;return o};
+function fillAreas(){
+ const g=$('ng').value,prev=$('na').value;$('na').disabled=!g;
+ $('na').replaceChildren(...(g?Object.keys(D.areas[g]).map(a=>opt(a,pl(a))):[opt('',t('pickA'))]));
+ if(g&&D.areas[g][prev])$('na').value=prev;
+}
+function applyLang(){
+ const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
+ $('addTop').textContent=tr('اقترح كنيسة غير موجودة','Suggest a missing church');
+ $('lang').textContent=lang==='ar'?'English':'العربية';
+ const govs=Object.keys(D.areas).sort((a,b)=>pl(a).localeCompare(pl(b),lang));
+ const keep=(id,opts)=>{const v=$(id).value;$(id).replaceChildren(...opts);$(id).value=v};
+ keep('ng',[opt('',t('pickG')),...govs.map(g=>opt(g,pl(g)))]);
+ keep('fg',[opt('',t('allG')),...govs.map(g=>opt(g,pl(g)+' ('+D.churches.filter(c=>c.g===g).length+')'))]);
+ $('filters').classList.add('typed');$('fnl').textContent=tr('عدد الأقرب','Nearest');
+ keep('fn',[opt('',tr('الكل','All')),...[5,10,20].map(n=>opt(String(n),tr('أقرب '+n,'Nearest '+n)))]);
+  $('aq').placeholder=tr('اكتب منطقة أو شارعًا أو معلمًا','Type an area, street or landmark');$('aq').setAttribute('aria-label',$('aq').placeholder);
+  $('ab').textContent=tr('ابحث عن موقعي','Find my spot');$('pick').textContent=tr('حدد موقعي على الخريطة','Pick my spot on the map');$('sug').replaceChildren();
+  modeText();$('followL').textContent=tr('حدّث النتائج عند تحريك الخريطة','Update results as the map moves');
+  document.querySelector('.tabs .both').textContent=tr('الخريطة والقائمة','Map and list');
+  fillAreas();say(gmsgKey);
+ render(false);
+ showPage();
+}
+
+$('addTop').onclick=()=>location.hash='suggest';
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lang',lang)}catch(e){}applyLang()};
+$('cta').onclick=()=>locate($('cta'));
+$('locate').onclick=()=>locate($('locate'));
+$('manualBtn').onclick=()=>openManual($('manual').hidden);
+$('ng').onchange=fillAreas;
+$('follow').onchange=()=>{if(!$('follow').checked){bounds=null;render(false)}else if(map&&$('map').offsetWidth){bounds=map.getBounds();applyArea()}};
+$('rad').oninput=()=>render(true);
+$('aform').onsubmit=e=>{e.preventDefault();findPlace($('aq').value)};
+$('pick').onclick=()=>{if(!map){say('noMap');return}if(mode==='3d')setMode('street');picking=true;locRun++;say('tapMap');setView('map');$('map').classList.add('picking');$('map').scrollIntoView({block:'center'})};
+$('go').onclick=()=>{const g=$('ng').value,a=$('na').value;if(!g){say('pickG');return}goPlace({g,a,xy:D.areas[g][a]})};
+$('hform').onsubmit=e=>{e.preventDefault();$('q').value=$('hq').value;$('fg').value=$('fa').value='';render(true);$('results').scrollIntoView()};
+$('q').oninput=()=>{$('hq').value=$('q').value;render(true)};
+$('fg').onchange=()=>render(true);
+$('fa').onchange=()=>render(true);
+$('fn').onchange=()=>{if($('fn').value&&!me)locate($('locate'));render(true)};
+$('reset').onclick=()=>{me=null;routes=new Map();routeState='';routeRun++;selected=null;select(null);map&&map.closePopup();locRun++;picking=false;$('map').classList.remove('picking');$('sug').replaceChildren();$('rad').value=25;$('q').value=$('hq').value=$('fg').value=$('fa').value=$('fn').value='';say('');render(true)};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+addEventListener('hashchange',showPage);
+/* ---------- search: Arabic and English, spelling slips, spacing, phones ---------- */
+const fold=s=>norm(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670]/g,'')).replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+/* one spelling for Arabic words with or without "ال", and for common English transliteration variants */
+const stem=w=>/^[a-z]+$/.test(w)?w.replace(/^(el|al)(?=.{3})/,'').replace(/ou|oo/g,'u').replace(/ee|y/g,'i').replace(/e/g,'i').replace(/o/g,'u').replace(/ph/g,'f').replace(/q/g,'k').replace(/(.)\1+/g,'$1'):w.replace(/^ال(?=.{2})/,'').replace(/(?<=..)ه$/,'ا');
+const words=s=>fold(s).split(' ').filter(w=>w&&w!=='el'&&w!=='al').map(stem);
+const COMMON=new Set(['كنيسه','كنايس','كنائس','اخوه','church','churches','brethren'].map(stem));
+function typos(a,b){
+ const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length];
+}
+const entry=texts=>{const w=words(texts.filter(Boolean).join(' '));return{w:[...new Set(w)],joined:w.join('')}};
+/* 0 = no match, above 1 = found as written, 1 or less = found despite a spelling slip */
+function wordScore(q,x){
+ if(x.w.includes(q))return 4;
+ if(x.w.some(w=>w.startsWith(q)))return 3;
+ if(q.length>1&&x.joined.includes(q))return 2;
+ const max=q.length>=7?2:q.length>=4?1:0;if(!max||/\d/.test(q))return 0;
+ let best=9;x.w.forEach(w=>{best=Math.min(best,typos(q,w),typos(q,w.slice(0,q.length)))});
+ return best<=max?1/best:0;
+}
+function score(query,x){
+ let q=words(query);const rest=q.filter(w=>!COMMON.has(w));if(rest.length)q=rest;
+ if(!q.length)return{s:1,exact:true};
+ const all=q.join('');
+ if(all.length>2&&x.joined.includes(all))return{s:5*q.length,exact:true};
+ const each=q.map(w=>wordScore(w,x));
+ if(each.every(Boolean))return{s:each.reduce((a,b)=>a+b),exact:each.every(n=>n>1)};
+ /* a space typed inside a word */
+ const n=q.length>1?wordScore(all,x):0;return n?{s:n,exact:n>1}:null;
+}
+const digits=s=>fold(s).replace(/\D/g,'').replace(/^(0020|20)(?=1)/,'0');
+function search(query){
+ const found=new Map(),isPhone=/^[\d\s+()\-]+$/.test(fold(query)+query.replace(/[٠-٩]/g,'0'))&&digits(query).length>=3;
+ D.churches.forEach(c=>{
+  let r=null;
+  if(isPhone&&c.p.some(n=>digits(n).includes(digits(query))))r={s:9,exact:true};
+  else r=score(query,entry([c.id,c.n,c.alt,c.a,c.a2,c.city,c.g,c.d,PLACE[c.g],...c.d.split(' – ').map(x=>PLACE[x]),EN_NAME[num(c)]]));
+  if(r)found.set(c.id,r);
+ });
+ /* show near-spellings only when nothing matches as written */
+ if([...found.values()].some(r=>r.exact))found.forEach((r,id)=>{if(!r.exact)found.delete(id)});
+ return found;
+}
+const recent=()=>{const r=load('bcf-recent',[]);return Array.isArray(r)?r:[]};
+function remember(q){q=q.trim();if(q.length>1)save('bcf-recent',[q,...recent().filter(x=>fold(x)!==fold(q))].slice(0,8))}
+const drop=el('div',null,'drop');drop.id='drop';drop.hidden=true;document.body.append(drop);
+let dropFor=null,active=-1;
+const closeDrop=()=>{drop.hidden=true;active=-1;if(dropFor)dropFor.setAttribute('aria-expanded','false')};
+function runSearch(input,q){
+ input.value=q;$('q').value=$('hq').value=q;$('fg').value=$('fa').value='';remember(q);closeDrop();render(true);
+ if(input.id==='hq')$('results').scrollIntoView();
+}
+function suggestions(q){
+ const list=[],seen=new Set(),add=(label,kind,texts,go)=>{const r=score(q,entry(texts));if(r&&!seen.has(kind+label)){seen.add(kind+label);list.push({label,kind,go,s:r.s,exact:r.exact})}};
+ places.forEach(p=>{
+  add(pl(p.g),tr('محافظة','Governorate'),[p.g,PLACE[p.g]]);
+  if(D.churches.some(c=>c.g===p.g&&c.d.includes(p.a)))add(pl(p.a),tr('منطقة','Area'),[p.a,PLACE[p.a]]);
+ });
+ const found=search(q);
+ D.churches.forEach(c=>{const r=found.get(c.id);if(r)list.push({label:cname(c),kind:pl(c.g),go:()=>{remember(q);closeDrop();openDetails(c)},s:r.s,exact:r.exact})});
+ const exact=list.filter(x=>x.exact);
+ return(exact.length?exact:list).sort((a,b)=>b.s-a.s).slice(0,7);
+}
+function openDrop(input){
+ dropFor=input;active=-1;const q=input.value.trim();
+ const items=q?suggestions(q):recent().map(x=>({label:x,kind:tr('بحث سابق','Recent')}));
+ if(!items.length){closeDrop();return}
+ drop.replaceChildren(...items.map(x=>{
+  const b=btn('',x.go||(()=>runSearch(input,x.label)));b.setAttribute('role','option');b.append(el('span',x.label),el('small',x.kind));return b;
+ }));
+ if(!q)drop.append(btn(tr('مسح عمليات البحث الأخيرة','Clear recent searches'),()=>{save('bcf-recent',[]);closeDrop()},'clear'));
+ const r=input.getBoundingClientRect();
+ Object.assign(drop.style,{left:r.left+scrollX+'px',top:r.bottom+scrollY+4+'px',width:r.width+'px'});
+ drop.hidden=false;input.setAttribute('aria-expanded','true');
+}
+/* keep the input focused while a suggestion is pressed */
+drop.onmousedown=e=>e.preventDefault();
+['q','hq'].forEach(id=>{
+ const i=$(id);i.autocomplete='off';i.setAttribute('role','combobox');i.setAttribute('aria-controls','drop');i.setAttribute('aria-expanded','false');
+ i.addEventListener('focus',()=>openDrop(i));i.addEventListener('input',()=>openDrop(i));
+ i.addEventListener('change',()=>remember(i.value));i.addEventListener('blur',closeDrop);
+ i.addEventListener('keydown',e=>{
+  const all=[...drop.querySelectorAll('[role=option]')];
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!drop.hidden&&all.length){
+   e.preventDefault();active=(active+(e.key==='ArrowDown'?1:active<0?0:-1)+all.length)%all.length;
+   all.forEach((b,n)=>b.setAttribute('aria-selected',n===active));
+  }else if(e.key==='Escape')closeDrop();
+  else if(e.key==='Enter'){if(!drop.hidden&&all[active]){e.preventDefault();all[active].click()}else{remember(i.value);closeDrop()}}
+ });
+});
+addEventListener('resize',closeDrop);addEventListener('hashchange',closeDrop);
+applyPatches();applyLang();setView(innerWidth>860?'both':'map');
+</script>
+<script>
+/* ---------- micro-interactions ---------- */
+(()=>{
+  const list=$('list');
+  /* each card fades in once, the first time it is scrolled into view */
+  if(window.IntersectionObserver&&!calm()){
+    const seen=new WeakSet(),keys=new Set();
+    const keyOf=a=>a.querySelector('h3')?.textContent;
+    const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target;io.unobserve(a);keys.add(keyOf(a));
+      a.style.animationDelay=Math.min(i++,5)*60+'ms';a.classList.replace('wait','show');
+      a.addEventListener('animationend',()=>{a.classList.remove('show');a.style.animationDelay=''},{once:true})})});
+    const watch=()=>list.querySelectorAll('.church').forEach(a=>{if(seen.has(a))return;seen.add(a);if(!keys.has(keyOf(a))){a.classList.add('wait');io.observe(a)}});
+    new MutationObserver(watch).observe(list,{childList:true});watch();
+  }
+  /* page transition, on navigation only */
+  const enter=n=>{if(!n)return;n.classList.remove('enter');void n.offsetWidth;n.classList.add('enter')};
+  addEventListener('hashchange',()=>enter($('page').hidden?$('split'):$('page')));
+})();
+</script>
+<style>
+.skel{height:14px;margin-top:8px;border-radius:7px;background:linear-gradient(90deg,var(--line) 30%,var(--card) 50%,var(--line) 70%) 0 0/300% 100%}
+#sug .skel{height:44px;border-radius:10px}
+@media (prefers-reduced-motion:no-preference){
+ button,.btn,.church{transition:translate .18s ease,background-color .2s,border-color .2s,color .2s,box-shadow .2s}
+ .btn::before{transition:background-color .2s,scale .2s}
+ @media (hover:hover){
+  button:not(:disabled):hover,a.btn:hover{translate:0 -1px}
+  .church:hover{translate:0 -2px;box-shadow:0 8px 20px rgba(14,26,58,.12)}
+  .church h3 button:hover{translate:none}
+ }
+ button:not(:disabled):active,a.btn:active{translate:0 1px}
+ .church.show{animation:card-in .35s ease-out backwards}
+ .enter{animation:fade .28s ease-out}
+ .skel{animation:shine 1.3s linear infinite}
+}
+.church.wait:not(:focus-within){opacity:0}
+/* icon colour follows hover, keyboard focus and press */
+a.btn:not(.primary):hover::before,a.btn:not(.primary):focus-visible::before,.modes button:not([aria-pressed=true]):hover::before{background-color:#ffbe55}
+a.btn.primary:hover::before,a.btn.primary:focus-visible::before{background-color:#ffd58f;scale:1.12}
+button:focus-visible,a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes card-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@media print{.church.wait{opacity:1!important}}
+</style>
+<style>
+.topnav{position:fixed;inset:0 0 auto;z-index:2000;color:#f4f6fc;padding-top:env(safe-area-inset-top);border-bottom:1px solid transparent;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.topnav.solid{background:#0e1a3a;border-color:#ffbe55;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.tn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
+.tn-home{color:inherit;text-decoration:none}
+.tn-links,.tn-acts{display:flex;align-items:center;gap:4px}
+.topnav button{background:transparent;border-color:transparent;color:inherit;min-height:40px;padding:6px 9px;font-size:14px;white-space:nowrap}
+.topnav .tn-links button[aria-current]{box-shadow:inset 0 -2px #ffbe55;border-radius:0}
+.topnav #navSearch{background:#ffbe55;color:#0e1a3a;font-weight:700}
+.topnav #lang{border-color:rgba(255,255,255,.35)}
+.topnav svg:not(.brand svg),#navSearch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.topnav .brand svg{width:34px;height:34px}
+#burger,.tn .brand span{display:none}
+.hero{padding-top:calc(64px + env(safe-area-inset-top))}
+body.detail{padding-top:calc(64px + env(safe-area-inset-top))}
+#filters,.mapbox,#govs,.info{scroll-margin-top:calc(76px + env(safe-area-inset-top))}
+.mapbox{top:calc(76px + env(safe-area-inset-top))}
+.info{padding-block:28px;border-top:1px solid var(--line)}
+@media (min-width:1280px){.tn .brand span{display:inline}.tn{max-width:1280px}}
+@media (max-width:1099px){.tn-links,.topnav #addTop,.topnav #lang{display:none}#burger{display:inline-flex}}
+@media (min-width:400px) and (max-width:1099px){.topnav #lang{display:inline-flex}.tn .brand span{display:inline;font-size:13px}}
+@media (max-width:539px){.tn .brand span,#navSearch span{display:none}}
+#drawer{position:fixed;inset:0;inset-inline-start:auto;margin:0;margin-inline-start:auto;width:min(86vw,340px);height:100%;max-height:100%;border:0;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:#0e1a3a;color:#f4f6fc;overflow:auto}
+#drawer::backdrop{background:rgba(0,0,0,.5)}
+.dr-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#drawer button{background:transparent;border:0;color:inherit}
+.dr-links button{width:100%;justify-content:flex-start;min-height:52px;border-bottom:1px solid rgba(255,255,255,.14);border-radius:0;font-size:17px}
+.dr-links button[aria-current]{color:#ffd58f}
+@media (prefers-reduced-motion:no-preference){#drawer[open]{animation:fade .22s ease-out}}
+@media print{.topnav{display:none}}
+</style>
+<script>
+/* ---------- navigation ---------- */
+(()=>{
+  const nav=$('topnav'),dr=$('drawer');
+  const wide=()=>innerWidth>860;
+  const names={home:['الرئيسية','Home'],map:['الخريطة','Map'],dir:['دليل الكنائس','Directory'],govs:['المحافظات','Governorates'],meet:['مواعيد الاجتماعات','Meeting times'],about:['عن الموقع','About']};
+  const target=k=>k==='map'?document.querySelector('.mapbox'):k==='dir'?$('filters'):$(k);
+  const obs=new MutationObserver(()=>labels());
+  function sections(){
+    const withTimes=D.churches.filter(c=>c.times||c.weekly);
+    const meet=[el('h2',tr('مواعيد الاجتماعات','Meeting times'))];
+    if(withTimes.length)withTimes.forEach(c=>meet.push(el('p',cname(c)+' — '+[c.times,c.weekly].filter(Boolean).join(' | ').replace(/\n+/g,'، ')),btn(t('details'),()=>openDetails(c))));
+    else meet.push(el('p',tr('لم تُضف مواعيد مؤكدة بعد. تأكد من الموعد مع الكنيسة قبل الزيارة.','No confirmed times have been added yet. Check with the church before visiting.')));
+    $('meet').replaceChildren(...meet);
+    $('about').replaceChildren(el('h2',tr('عن الموقع','About')),el('p',tr('دليل يساعدك على الوصول إلى كنائس الإخوة في مصر. البيانات أولية وتحتاج إلى تحقق، فأكد العنوان والموعد قبل الزيارة.','A guide to Brethren churches in Egypt. The listing is preliminary, so confirm the address and meeting time before you visit.')));
+  }
+  function labels(){
+    document.querySelectorAll('button[data-go]').forEach(b=>b.textContent=names[b.dataset.go][lang==='ar'?0:1]);
+    const q=tr('بحث','Search');$('navSearch').querySelector('span').textContent=q;$('navSearch').setAttribute('aria-label',q);
+    $('lang').textContent=document.querySelector('[data-act=lang]').textContent=lang==='ar'?'English':'العربية';
+    document.querySelector('[data-act=suggest]').textContent=tr('اقترح كنيسة','Suggest a church');
+    nav.setAttribute('aria-label',tr('التنقل الرئيسي','Main navigation'));
+    $('burger').setAttribute('aria-label',tr('القائمة','Menu'));$('drClose').setAttribute('aria-label',tr('إغلاق','Close'));
+    dr.querySelector('b').textContent=tr('القائمة','Menu');dr.dir=lang==='ar'?'rtl':'ltr';
+    sections();
+    obs.takeRecords(); /* our own change must not trigger another pass */
+  }
+  /* leave a detail page first, then scroll */
+  function go(k,after){
+    const run=()=>{
+      if(k==='map')setView(wide()?'both':'map');
+      if(k==='dir')setView(wide()?'both':'list');
+      const behavior=calm()?'auto':'smooth';
+      k==='home'?window.scrollTo({top:0,behavior}):target(k)?.scrollIntoView({behavior});
+      after&&after();
+    };
+    if(document.body.classList.contains('detail')){addEventListener('hashchange',()=>setTimeout(run),{once:true});location.hash=''}else run();
+  }
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();dr.open&&dr.close();go(b.dataset.go)});
+  $('navSearch').onclick=()=>go('dir',()=>$('q').focus({preventScroll:true}));
+  $('burger').onclick=()=>{dr.showModal();$('burger').setAttribute('aria-expanded','true')};
+  dr.addEventListener('close',()=>$('burger').setAttribute('aria-expanded','false'));
+  $('drClose').onclick=()=>dr.close();
+  dr.onclick=e=>{if(e.target===dr)dr.close()};
+  dr.querySelector('[data-act=lang]').onclick=()=>{dr.close();$('lang').click()};
+  dr.querySelector('[data-act=suggest]').onclick=()=>{dr.close();location.hash='suggest'};
+  obs.observe($('lang'),{childList:true});
+  labels();
+  let tick=false;
+  function paint(){
+    tick=false;nav.classList.toggle('solid',scrollY>10||document.body.classList.contains('detail'));
+    let cur='home';
+    if(!document.body.classList.contains('detail'))['dir','map','govs','meet','about'].forEach(k=>{const n=target(k);if(n&&n.offsetHeight&&n.getBoundingClientRect().top<140)cur=k});
+    document.querySelectorAll('button[data-go]').forEach(b=>b.dataset.go===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  }
+  const ask=()=>{if(!tick){tick=true;requestAnimationFrame(paint)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('hashchange',ask);
+  addEventListener('resize',()=>{if(innerWidth>=1100&&dr.open)dr.close()});
+  paint();
+})();
+</script>
+<style>
+html:root{--bg:#fbfbfe;--card:#fff;--fg:#0e1a3a;--mute:#4a5682;--line:#dfe3f3;--navy:#0e1a3a;--navy2:#0e1a3a;--accent:#2b49c9;--onacc:#fff;--gold:#ffbe55;--goldsoft:#fff1d6;--goldfg:#7a5000;--water:#b9c8ee;--shadow:0 8px 28px rgba(43,73,201,.07);color-scheme:light}
+html.dk:root{--bg:#0b1128;--card:#121c3a;--fg:#eef1ff;--mute:#aab4da;--line:#26325c;--accent:#96a9ff;--onacc:#0b1128;--goldsoft:#33290f;--goldfg:#ffd58f;--water:#2b3f73;--shadow:none;color-scheme:dark}
+html .church,html .nearest{border-radius:22px}html button,html input,html select,html .btn{border-radius:14px}html .cta{background:var(--gold);color:#0e1a3a;border-radius:99px}
+.topnav .brand img{height:38px;width:auto;filter:invert(1)}
+.topnav a.back{color:inherit;text-decoration:none;font-size:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 8px;white-space:nowrap}
+#drawer a.back{display:flex;min-height:52px;align-items:center;color:inherit;font-size:17px;padding:0 16px;text-decoration:none}
+html:not(.dk) .hero{background:#f4f6fc;color:#0e1a3a}html:not(.dk) .intro p{color:#4a5682}
+html:not(.dk) .hero :is(button.ghost,.find button,#pick,#sug button){background:#fff;color:#0e1a3a;border-color:#c5cdea}
+html:not(.dk) .hero :is(input,select){border-color:#c5cdea}
+html:not(.dk) .egypt{filter:invert(.85) hue-rotate(180deg);opacity:.5}
+html:not(.dk) .topnav{color:#0e1a3a}html:not(.dk) .topnav.solid{background:#fffffff5;border-color:#dfe3f3;box-shadow:0 2px 14px #0e1a3a14}
+html:not(.dk) .topnav .brand img{filter:none}html:not(.dk) .topnav #lang{border-color:#c5cdea}
+html:not(.dk) #drawer{background:#fbfbfe;color:#0e1a3a}html:not(.dk) .dr-links button{border-bottom-color:#dfe3f3}html:not(.dk) .dr-links button[aria-current]{color:#2b49c9}
+html:not(.dk) .modes button[aria-pressed=true]{background:#2b49c9;color:#fff}
+#govs button.link{color:var(--accent);margin-inline-end:14px}
+.topnav #theme{font-size:22px}html:not(.dk) .egypt{opacity:.2}
+</style>
+<script>
+(()=>{const h=document.documentElement,nav=document.querySelector('.tn-acts'),dr=document.querySelector('#drawer .dr-links');
+const back=()=>{const a=document.createElement('a');a.className='back';a.href='./';return a},a=back(),b=back();
+const mode=document.createElement('button');mode.type='button';mode.id='theme';mode.textContent='◐';
+mode.onclick=()=>{const d=h.classList.toggle('dk');try{localStorage.theme=d?'dark':'light'}catch(e){}};
+nav.prepend(a,mode);dr.after(b);
+const label=()=>{const en=h.lang==='en';a.textContent=b.textContent=en?'Our church':'كنيستنا';mode.setAttribute('aria-label',en?'Light or dark mode':'الوضع الفاتح أو الغامق')};
+new MutationObserver(label).observe(h,{attributes:true,attributeFilter:['lang']});label();
+document.querySelectorAll('[data-gov]').forEach(x=>x.onclick=()=>{const f=document.getElementById('fg');f.value=x.dataset.gov;f.dispatchEvent(new Event('change'));document.getElementById('filters').scrollIntoView()});
+})();
+</script>
+</body>
+</html>
