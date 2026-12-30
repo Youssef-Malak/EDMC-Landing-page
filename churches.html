@@ -583,7 +583,6 @@ function qrBlock(c){
   const fail=()=>box.textContent=tr('تعذّر تحميل مولّد الرمز. تأكد من الإنترنت.','Could not load the QR generator.');
   if(window.QRCode)setTimeout(draw);else{const sc=el('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{sc.remove();fail()};document.head.append(sc)}
   wrap.append(box,link,get);
-  if(load('bcf-admin',{})[c.id])wrap.append(el('div',tr('التعديلات محفوظة على هذا الجهاز فقط. انشر الملف المحدّث حتى تظهر لمن يمسح الرمز.','Changes are on this device only. Publish the updated file so scanners see them.'),'note'));
   return wrap;
 }
 function fillPage(c){
@@ -633,9 +632,11 @@ function fillPage(c){
   page.append(sec('رمز QR لصفحة الكنيسة','QR code for this page'),qrBlock(c));
 
   const more=el('div',null,'acts');
-  more.append(btn(tr('تعديل البيانات','Edit details'),()=>location.hash='edit-'+c.id),btn(tr('أبلغ عن خطأ','Report an error'),()=>location.hash='report-'+c.id));
-  if(load('bcf-admin',{})[c.id])more.append(btn(tr('تنزيل الموقع المحدّث','Download updated site'),()=>{D.siteUrl=siteBase();downloadSite()}),
-    btn(isLocal(c)?tr('حذف هذه الإضافة','Remove this addition'):tr('التراجع عن التعديل','Undo my changes'),()=>{const p=load('bcf-admin',{});delete p[c.id];save('bcf-admin',p);applyPatches();if(!D.churches.some(x=>x.id===c.id))location.hash='';applyLang()}));
+  if(isAdmin)more.append(btn(tr('تعديل البيانات','Edit details'),()=>location.hash='edit-'+c.id));
+  more.append(btn(tr('أبلغ عن خطأ','Report an error'),()=>location.hash='report-'+c.id));
+  if(isAdmin&&c.id in PATCHES)more.append(btn(isLocal(c)?tr('حذف هذه الإضافة','Remove this addition'):tr('التراجع عن التعديل','Undo changes'),()=>{
+    if(!confirm(tr('متأكد؟','Are you sure?')))return;
+    window.dirRemove(c.id).then(()=>{delete PATCHES[c.id];applyPatches();if(!D.churches.some(x=>x.id===c.id))location.hash='';applyLang()},cantSave)}));
   page.append(more);
   if(hasXY&&window.L){
    mini=L.map(box,{scrollWheelZoom:false}).setView([c.lat,c.lng],c.x?16:12);
@@ -646,7 +647,7 @@ function fillPage(c){
 }
 function showPage(){
  const h=location.hash.slice(1),c=current(),m=h.match(/^(report|edit)-(.+)$/),target=m&&D.churches.find(x=>x.id===m[2]);
- const view=c?'c':h==='suggest'||h==='review'?h:target?m[1]:'';
+ const view=c?'c':h==='suggest'||(h==='review'&&isAdmin)?h:target&&(m[1]==='report'||isAdmin)?m[1]:'';
  const was=document.body.classList.contains('detail');
  if(view&&!was)listY=scrollY;
  document.body.classList.toggle('detail',!!view);$('page').hidden=!view;selected=c||selected;
@@ -659,14 +660,16 @@ function showPage(){
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const ORIGINAL=JSON.stringify(D.churches);
+let PATCHES={},isAdmin=false;
 let queue=load('bcf-queue',[]);
 const isLocal=c=>!JSON.parse(ORIGINAL).some(o=>o.id===c.id);
 function applyPatches(){
- const p=load('bcf-admin',{}),m=new Map(JSON.parse(ORIGINAL).map(c=>[c.id,c]));
- Object.entries(p).forEach(([id,c])=>c?m.set(id,c):m.delete(id));
+ const m=new Map(JSON.parse(ORIGINAL).map(c=>[c.id,c]));
+ Object.entries(PATCHES).forEach(([id,c])=>c?m.set(id,c):m.delete(id));
  D.churches=[...m.values()];hay=new Map(D.churches.map(hayOf));
 }
-function patch(id,c){const p=load('bcf-admin',{});p[id]=c;const ok=save('bcf-admin',p);applyPatches();return ok}
+const cantSave=()=>alert(tr('ما اتحفظش. اتأكد إنك داخل بحساب أدمن وإن النت شغال.','Not saved. Check that you are signed in as an admin and online.'));
+function patch(id,c){return window.dirSave?window.dirSave(id,c).then(()=>{PATCHES[id]=c;applyPatches()}):Promise.reject(new Error('offline'))}
 const KEYS=['n','g','d','city','a','phone','wa','times','weekly','serv','photos','ver','lat','lng','note'];
 const LABEL={wa:['رقم واتساب (المؤكد فقط)','WhatsApp number (confirmed only)'],times:['مواعيد اجتماعات العبادة','Worship meeting times'],weekly:['الاجتماعات الأسبوعية (كل اجتماع في سطر)','Weekly meetings (one per line)'],serv:['الخدمات المتاحة (كل خدمة في سطر)','Available services (one per line)'],photos:['روابط الصور (https، رابط في كل سطر)','Photo links (https, one per line)'],ver:['تاريخ التحقق من البيانات (اتركه فارغًا إن لم تتحقق)','Date verified (leave empty if not checked)'],n:['اسم الكنيسة','Church name'],g:['المحافظة','Governorate'],d:['المنطقة / المركز','Area'],city:['المدينة','City'],a:['العنوان التفصيلي','Address'],phone:['رقم الهاتف','Phone'],lat:['خط العرض (من موقع مؤكد فقط)','Latitude (verified only)'],lng:['خط الطول (من موقع مؤكد فقط)','Longitude (verified only)'],note:['ملاحظات ومصدر المعلومة','Notes and source']};
 const lb=k=>tr(...LABEL[k]);
@@ -680,18 +683,25 @@ function toChurch(v,old){
  return c;
 }
 /* requests go to the directory admin: fill in a WhatsApp number (e.g. 2010...) and/or an email */
-const ADMIN_WA='',ADMIN_EMAIL='';
+const ADMIN_EMAIL='edmc.316@gmail.com';
 const KIND={edit:['طلب تعديل بيانات','Edit request'],suggest:['اقتراح إضافة كنيسة','New church suggestion'],report:['بلاغ عن خطأ','Error report']};
 function sendBox(item,target){
  const head=tr(...KIND[item.kind])+(target?': '+cname(target)+' ('+target.id+')':'');
  const text=[head,...Object.entries(item.v).map(([k,x])=>lb(k)+': '+(x||tr('(مسح)','(cleared)'))),'',JSON.stringify(item)].join('\n');
- const copy=b=>navigator.clipboard?.writeText(text).then(()=>b.textContent=t('copied'),()=>b.textContent=t('copyFail'));
- const acts=el('div',null,'acts');
- if(ADMIN_WA)acts.append(ext(tr('إرسال على واتساب','Send on WhatsApp'),'https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(text),'primary'));
- if(ADMIN_EMAIL){const a=el('a',tr('إرسال بالإيميل','Send by email'),'btn');a.href='mailto:'+ADMIN_EMAIL+'?subject='+encodeURIComponent(head)+'&body='+encodeURIComponent(text);acts.append(a)}
- acts.append(btn(tr('مشاركة','Share'),b=>{if(navigator.share)navigator.share({text}).catch(()=>{});else copy(b)}),btn(t('copy'),copy));
- const out=el('textarea');out.readOnly=true;out.value=text;out.onfocus=()=>out.select();
- return[el('p',tr('طلبك لم يُرسل بعد. أرسله لمسؤول الدليل، وسيظل قيد المراجعة حتى يوافق عليه.','Not sent yet. Send it to the directory admin; it stays under review until approved.')),acts,out];
+ const status=el('p',tr('بيتبعت…','Sending…'),'note');status.setAttribute('role','status');const acts=el('div',null,'acts');
+ const send=async()=>{acts.replaceChildren();status.textContent=tr('بيتبعت…','Sending…');
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+  try{
+   const res=await fetch('https://formsubmit.co/ajax/'+ADMIN_EMAIL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:head,_captcha:'false',_template:'box',message:text})});
+   const j=await res.json();if(!res.ok||String(j.success)!=='true')throw new Error(j.message||res.status);
+   status.textContent=tr('طلبك اتبعت. هنراجعه قبل ما يظهر في الدليل.','Sent. We will review it before it appears in the directory.');
+  }catch(e){
+   status.textContent=tr('ما قدرناش نبعت الطلب. جرّب تاني أو ابعته من الإيميل بتاعك.','Could not send. Try again, or send it from your own email.');
+   const a=el('a',tr('إرسال من الإيميل','Send by email'),'btn');a.href='mailto:'+ADMIN_EMAIL+'?subject='+encodeURIComponent(head)+'&body='+encodeURIComponent(text);
+   acts.append(btn(tr('جرّب تاني','Try again'),send,'primary'),a);
+  }finally{clearTimeout(timer)}
+ };
+ send();return[status,acts];
 }
 const core=s=>norm(s).replace(/(^| )(كنيسه|اجتماع|الاخوه|بالاسماعيليه)(?= |$)/g,'').trim();
 const findDup=v=>D.churches.find(c=>c.g===v.g&&([c.n,...String(c.alt||'').split('|')].some(n=>core(n)&&core(n)===core(v.n))||(!areaOnly(v)&&norm(v.a)===norm(c.a))));
@@ -713,14 +723,13 @@ function reviewPage(){
     const v=clean({...now,...change});if(!v.n||!v.g)return;
     const dup=!old&&findDup(v);
     if(dup){res.append(el('div',tr('هذه الكنيسة مسجلة بالفعل: ','Already listed: ')+cname(dup),'note'),btn(tr('تعديل السجل الموجود','Edit the existing record'),()=>{location.hash='edit-'+dup.id}));return}
-    const c=toChurch(v,old);if(!patch(c.id,c))return;
-    applyLang();location.hash='c-'+c.id;
+    const c=toChurch(v,old);patch(c.id,c).then(()=>{applyLang();location.hash='c-'+c.id},cantSave);
    },'primary'));
  };
  page.replaceChildren(btn(xt('back'),()=>{location.hash=''}),el('h1',tr('مراجعة الطلبات','Review requests')),form,res);
 }
 function formPage(view,target){
- const page=$('page'),admin=view==='add';
+ const page=$('page'),admin=isAdmin&&(view==='edit'||view==='suggest');
  const init=target?values(target):clean({});
  const heads={edit:tr('تعديل بيانات الكنيسة','Edit church details'),add:tr('إضافة كنيسة','Add a church'),suggest:tr('اقتراح كنيسة غير موجودة','Suggest a church'),report:tr('الإبلاغ عن خطأ','Report an error')};
  const form=el('form',null,'form'),msg=el('div',null,'note');msg.hidden=true;
@@ -740,8 +749,7 @@ function formPage(view,target){
   const fail=m=>{msg.textContent=m;msg.hidden=false};
   if(!!v.lat!==!!v.lng)return fail(tr('أدخل خط العرض والطول معًا أو اتركهما فارغين.','Enter both coordinates or neither.'));
   if(admin){
-   const c=toChurch(v,target);if(!patch(c.id,c))return fail(tr('تعذّر الحفظ في هذا المتصفح.','This browser could not save.'));
-   applyLang();location.hash='c-'+c.id;return;
+   const c=toChurch(v,target);patch(c.id,c).then(()=>{applyLang();location.hash='c-'+c.id},cantSave);return;
   }
   const changed=Object.fromEntries(KEYS.filter(k=>view==='suggest'?v[k]:v[k]!==init[k]).map(k=>[k,v[k]]));
    if(target&&!Object.keys(changed).length)return fail(tr('لم تغيّر أي بيانات.','You have not changed anything.'));
@@ -1038,7 +1046,7 @@ function applyLang(){
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
  document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
- $('addTop').textContent=tr('اقترح كنيسة غير موجودة','Suggest a missing church');
+ $('addTop').textContent=isAdmin?tr('ضيف كنيسة','Add a church'):tr('اقترح كنيسة غير موجودة','Suggest a missing church');
  $('lang').textContent=lang==='ar'?'English':'العربية';
  const govs=Object.keys(D.areas).sort((a,b)=>pl(a).localeCompare(pl(b),lang));
  const keep=(id,opts)=>{const v=$(id).value;$(id).replaceChildren(...opts);$(id).value=v};
@@ -1169,7 +1177,7 @@ drop.onmousedown=e=>e.preventDefault();
  });
 });
 addEventListener('resize',closeDrop);addEventListener('hashchange',closeDrop);
-applyPatches();applyLang();setView(innerWidth>860?'both':'map');
+applyLang();setView(innerWidth>860?'both':'map');
 </script>
 <script>
 /* ---------- micro-interactions ---------- */
@@ -1335,6 +1343,26 @@ const label=()=>{const en=h.lang==='en';a.textContent=b.textContent=en?'Our chur
 new MutationObserver(label).observe(h,{attributes:true,attributeFilter:['lang']});label();
 document.querySelectorAll('[data-gov]').forEach(x=>x.onclick=()=>{const f=document.getElementById('fg');f.value=x.dataset.gov;f.dispatchEvent(new Event('change'));document.getElementById('filters').scrollIntoView()});
 })();
+</script>
+<script src="config.js"></script>
+<script type="module">
+const C=CONFIG.firebase;
+if(C.apiKey)(async()=>{
+ const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+ const [{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(V+n+'.js')));
+ const app=initializeApp(C),db=F.getFirestore(app);
+ window.dirSave=(id,c)=>F.setDoc(F.doc(db,'directory',id),{json:JSON.stringify(c)});
+ window.dirRemove=id=>F.deleteDoc(F.doc(db,'directory',id));
+ const refresh=()=>{applyPatches();applyLang()};
+ F.onSnapshot(F.collection(db,'directory'),snap=>{const p={};snap.docs.forEach(d=>{try{const c=JSON.parse(d.data().json);if(c&&c.id===d.id&&Array.isArray(c.p))p[d.id]=c}catch(e){}});PATCHES=p;
+   if(!document.querySelector('#page form'))refresh()},e=>console.error(e));
+ A.onAuthStateChanged(A.getAuth(app),async u=>{let admin=false;
+   try{if(u)admin=(await F.getDoc(F.doc(db,'users',u.uid))).data()?.role==='admin'}catch(e){console.error(e)}
+   isAdmin=admin;refresh();
+   const acts=document.querySelector('.tn-acts');document.getElementById('reviewTop')?.remove();
+   if(admin){const b=document.createElement('button');b.type='button';b.id='reviewTop';b.textContent='✉';b.title=b.ariaLabel='مراجعة طلب';b.onclick=()=>location.hash='review';acts.prepend(b)}
+ });
+})().catch(e=>console.error(e));
 </script>
 </body>
 </html>

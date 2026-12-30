@@ -59,6 +59,13 @@ service cloud.firestore {
         && (request.resource.data.data == '' || request.resource.data.data.matches('data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}'));
       allow delete: if admin() || mine(resource.data.meeting);
     }
+    match /directory/{id} {
+      allow read: if true;
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['json'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 20000;
+      allow delete: if admin();
+    }
     match /config/schedule {
       allow read: if true;
       allow create: if admin() || (leader() && request.resource.data.keys().hasOnly(me().meetings));
